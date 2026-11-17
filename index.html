@@ -147,7 +147,7 @@ nav.tabs button.empty::after{content:"";display:inline-block;width:4px;height:4p
 .seg button{appearance:none; border:0; background:none; font:inherit; font-size:12px; font-weight:500;
   color:var(--ink-2); padding:4px 11px; border-radius:6px; cursor:pointer; white-space:nowrap}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-pressed="true"]{font-weight:600}
+.stagebar .seg button[aria-pressed="true"]{font-weight:600}
 /* stage chips on cards */
 .stg{font-size:9.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
   padding:2px 6px; border-radius:4px; border:1px solid var(--line); color:var(--muted); background:var(--surface-2); white-space:nowrap}
@@ -338,6 +338,72 @@ details.doc > summary:focus-visible{outline:2px solid var(--accent); outline-off
 .dbody dl{margin:0; display:grid; grid-template-columns:104px 1fr; gap:4px 10px; font-size:11.5px}
 .dbody dt{color:var(--muted)} .dbody dd{margin:0; color:var(--ink)}
 .cited{box-shadow:inset 3px 0 0 var(--seq)}
+.perwrap{position:relative; display:inline-flex}
+#periodbtn{display:inline-flex; align-items:center; gap:7px}
+#periodbtn .cal-ic{opacity:.72}
+#periodbtn .caret{border-left:3.5px solid transparent; border-right:3.5px solid transparent;
+  border-top:4px solid currentColor; opacity:.6}
+#periodbtn[aria-expanded="true"]{border-color:var(--accent-line); box-shadow:0 0 0 2px var(--accent-soft)}
+.perpop{position:fixed; z-index:420; background:var(--surface); border:1px solid var(--line);
+  border-radius:11px; box-shadow:0 16px 44px rgba(16,24,40,.20), 0 2px 8px rgba(16,24,40,.10);
+  padding:0; overflow:hidden}
+.calwrap{display:grid; grid-template-columns:168px 1fr}
+.calpre{display:flex; flex-direction:column; gap:2px; padding:11px 9px; background:var(--surface-2);
+  border-right:1px solid var(--line)}
+.calp{text-align:left; font:inherit; font-size:12px; padding:7px 9px; border-radius:7px; cursor:pointer;
+  background:transparent; border:1px solid transparent; color:var(--ink-2)}
+.calp:hover{background:var(--surface); border-color:var(--line); color:var(--ink)}
+.calp.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:600}
+.calpre .calpl{font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted);
+  font-weight:700; padding:2px 9px 6px}
+.calmain{padding:11px 13px 12px}
+.calnav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px}
+.calnbs{display:inline-flex; gap:3px}
+.calnb{width:26px; height:26px; border-radius:7px; border:1px solid var(--line); background:var(--surface);
+  color:var(--ink-2); font-size:15px; line-height:1; cursor:pointer}
+.calnb:hover{background:var(--surface-2); color:var(--ink)}
+.calsel{font-size:12px; color:var(--ink); font-weight:600}
+.calsel .caldash{color:var(--muted); font-weight:400; margin:0 3px}
+.calsel .calph{color:var(--muted); font-weight:400}
+.calms{display:flex; gap:18px}
+.calm{width:206px}
+.calmh{text-align:center; font-size:11.5px; font-weight:700; color:var(--ink); margin-bottom:6px}
+.calg{display:grid; grid-template-columns:repeat(7,1fr); gap:1px}
+.cdw{text-align:center; font-size:9.5px; color:var(--muted); font-weight:700; padding-bottom:3px}
+.cd{height:26px; border:0; background:transparent; font:inherit; font-size:11.5px; color:var(--ink-2);
+  cursor:pointer; border-radius:6px; padding:0}
+.cd:hover{background:var(--surface-2); color:var(--ink)}
+.cd.pad{visibility:hidden; cursor:default}
+.cd.tod{box-shadow:inset 0 0 0 1px var(--accent-line); color:var(--ink); font-weight:600}
+.cd.inr{background:var(--accent-soft); border-radius:0; color:var(--ink)}
+.cd.sel{background:var(--accent); color:var(--accent-ink); font-weight:700}
+.cd.selA{border-radius:6px 0 0 6px} .cd.selB{border-radius:0 6px 6px 0}
+.cd.selA.selB{border-radius:6px}
+.calft{display:flex; align-items:center; gap:8px; margin-top:11px; padding-top:10px;
+  border-top:1px solid var(--line)}
+.calft .ctl{font-size:11.5px; height:29px}
+.calft .calgo{margin-left:auto; background:var(--accent); border-color:var(--accent); color:var(--accent-ink);
+  font-weight:600}
+.calft .calgo[disabled]{opacity:.4; cursor:not-allowed}
+@media (max-width:820px){ .calwrap{grid-template-columns:1fr} .calms{flex-direction:column; gap:10px}
+  .calpre{flex-direction:row; flex-wrap:wrap; border-right:0; border-bottom:1px solid var(--line)}
+  .calpre .calpl{display:none} }
+.seg.qmode button{font-size:11.5px; padding:4px 9px}
+.seg.qmode button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+.scopebar{display:flex; gap:9px; align-items:flex-start; border-radius:9px; padding:9px 12px; font-size:12px;
+  background:var(--surface-2); border:1px dashed var(--line); color:var(--ink-2); margin-top:12px}
+.scopebar b{color:var(--ink)}
+.card.cust{outline:2px dashed var(--accent-line); outline-offset:2px}
+.custbar{display:flex; gap:6px; padding:8px 15px 0}
+.custbar button{appearance:none; font:inherit; font-size:11px; border:1px solid var(--line);
+  background:var(--surface-2); color:var(--ink-2); border-radius:5px; padding:3px 8px; cursor:pointer}
+.custbar button:hover{border-color:var(--accent-line); color:var(--ink)}
+.card.hid{display:none}
+.hidlist{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.hidlist button{appearance:none; font:inherit; font-size:11px; border:1px dashed var(--line);
+  background:none; color:var(--muted); border-radius:5px; padding:3px 8px; cursor:pointer}
+.hidlist button:hover{color:var(--ink); border-color:var(--accent-line)}
+.pgrid{display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; font-size:12.5px}
 footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line); margin-top:22px}
 @media (max-width:1100px){ .kpis{grid-template-columns:repeat(3,1fr)} .g-32,.g-2,.g-23{grid-template-columns:1fr} }
 @media (max-width:560px){ .kpis{grid-template-columns:repeat(2,1fr)} .kpi .val{font-size:22px} }
@@ -358,6 +424,8 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       <option value="both">Provisioned: both roles</option>
       <option value="risk">Provisioned: risk management only</option>
       <option value="claims">Provisioned: claims only</option>
+      <option value="attorney">Provisioned: outside counsel, assigned matters</option>
+      <option value="committee">Provisioned: claims review committee</option>
     </select>
     <span class="envnote" id="envnote"></span>
     <span class="chip" id="envrec" hidden style="margin-left:auto">Switch recorded to the audit trail</span>
@@ -366,20 +434,38 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       <div class="brand"><h1>CHART Risk Intelligence</h1><span class="sub">Claim Analysis Capability</span></div>
       <span class="badge-demo">Prototype · illustrative data</span>
       <select class="ctl" id="scope" aria-label="Reporting scope">
-        <option>CHART-wide · 8 members</option>
-        <option>Member Hospital A</option><option>Member Hospital B</option>
-        <option>Member Hospital C</option><option>Member Hospital D</option>
+        <option value="">CHART-wide · 8 members</option>
+        <option value="A">Member Hospital A</option><option value="B">Member Hospital B</option>
+        <option value="C">Member Hospital C</option><option value="D">Member Hospital D</option>
+        <option value="E">Member Hospital E</option><option value="F">Member Hospital F</option>
+        <option value="G">Member Hospital G</option><option value="H">Member Hospital H</option>
       </select>
-      <select class="ctl" id="period" aria-label="Period">
-        <option>Rolling 24 months</option><option>Rolling 12 months</option><option>Policy year to date</option>
+      <select class="ctl" id="provsel" aria-label="Clinician or advanced practice provider">
+        <option value="">All clinicians and APPs</option>
       </select>
+      <div class="perwrap">
+        <button class="ctl" id="periodbtn" type="button" aria-haspopup="dialog" aria-expanded="false"
+          title="Choose a date range, or pick a preset period">
+          <svg class="cal-ic" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="3.2" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M2 6.6h12M5.4 1.8v2.6M10.6 1.8v2.6" stroke="currentColor" stroke-width="1.4"
+              stroke-linecap="round"/></svg>
+          <span id="periodlab">All matters</span>
+          <span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="perpop" id="perpop" hidden role="dialog" aria-label="Choose a date range"></div>
+      </div>
       <div class="srch">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.5"/>
           <path d="M10.6 10.6 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <input id="q" type="search" autocomplete="off" spellcheck="false"
-          placeholder="Find a matter&hellip;" aria-label="Find a matter by any identifier">
+          placeholder="Find a matter&hellip;" aria-label="Find a matter, a person, or anything in the record">
         <kbd id="qkbd">/</kbd>
+      </div>
+      <div class="seg qmode" role="group" aria-label="Search mode">
+        <button data-qm="record" aria-pressed="true">Record</button>
+        <button data-qm="global" aria-pressed="false">Global</button>
       </div>
       <span class="asof" id="asof"><span class="dot"></span></span>
     </div>
@@ -392,6 +478,7 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       </div>
       <span class="sbn" id="stagecount"></span>
       <span class="stgkey" id="stgkey" aria-label="Release stage key"></span>
+      <button class="ctl" id="customize" type="button" style="margin-left:auto;height:26px;font-size:11.5px">Customize this page</button>
     </div>
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
@@ -716,7 +803,7 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
 
 <script>
 /* ============ build stamp — single source of truth (set by stamp.py) ============ */
-const BUILD={v:"1.4", date:"12 Nov 2026", time:"10:40", DATE:"12 NOV 2026"};
+const BUILD={v:"1.5", date:"17 Nov 2026", time:"23:20", DATE:"17 NOV 2026"};
 document.getElementById('asof').insertAdjacentHTML('beforeend',
   `Prototype updated ${BUILD.date}, ${BUILD.time}`);
 document.getElementById('buildbadge').textContent=`BUILD ${BUILD.v} \u00b7 ${BUILD.DATE}`;
@@ -1068,7 +1155,7 @@ const PROT={
    ["Crossing recorded","Entering this environment from patient safety is written to the unified crossing record, with what was open at the time."],
    ["Provisioning","__PROV__"]]}
 };
-const PROV={
+const PROV_TEXT={
  both:"You are provisioned to both phases. Both are reachable, and every crossing is recorded. This is the arrangement CHART confirmed on 27 September.",
  risk:"You are provisioned to risk management only. The claims phase is not reachable — the switch is locked, not merely hidden.",
  claims:"You are provisioned to claims only. The patient safety phase is not reachable, so no clinical analysis of an open matter is available to you by any route."};
@@ -1446,7 +1533,7 @@ function renderProt(){
   $('#protlead').textContent=P.lead;
   $('#t-prot').innerHTML=`<thead><tr><th>Protection</th><th>How it works here</th></tr></thead>
     <tbody>${P.rows.map(r=>`<tr><td style="font-weight:500;width:32%">${esc(r[0])}</td>
-      <td style="color:var(--ink-2)">${esc(r[1]==='__PROV__'?PROV[ROLE]:r[1])}</td></tr>`).join('')}</tbody>`;
+      <td style="color:var(--ink-2)">${esc(r[1]==='__PROV__'?(PROV_TEXT[ROLE]||''):r[1])}</td></tr>`).join('')}</tbody>`;
 }
 function renderAudit(){ $('#t-audit').innerHTML = `
   <thead><tr><th>When</th><th>User</th><th>Environment</th><th>Matter</th><th>Carried across</th></tr></thead>
@@ -1698,10 +1785,10 @@ function openSearch(raw){
           ${h.why.slice(0,3).map(w=>`<div class="why"><b>${esc(w.name)}</b> &nbsp;${mark(w.snip)}</div>`).join('')}
           ${h.why.length>3?`<div class="why">and ${h.why.length-3} further field${h.why.length-3>1?'s':''}</div>`:''}
         </div>`).join('')
-    : envNote + `<p class="note" style="margin:0">No matter matches that. Try a matter number (CH-2411), a member hospital, a service line, an allegation category, a severity, a document ID, or — in the patient safety environment — a word from the record itself.</p>`;
+    : envNote + `<p class="note" style="margin:0">Nothing in the record matches that. A matter number works with or without its dash (CH-2411, CH2411 or 2411), and so do a document ID, a person named anywhere in the matter, a member hospital, a service line, an allegation category, a severity or a grade— or, in the patient safety environment, any word from the record itself.</p>`;
   drillDrawer('Search', q,
     `<div class="bt"><b>${hits.length}</b> matter${hits.length===1?'':'s'} matched</div>
-     <p class="note" style="margin:0 0 10px">Matched across matter number, member, service, allegation, severity, age, grade, document ID, information gaps, liability factors${ENV==='risk'?', finding text, record extract, reasoning, source citation and contributing factors':''}.</p>`,
+     <p class="note" style="margin:0 0 10px">Matched across matter number, document ID, people named in the matter, member, service, allegation, severity, age, grade, information gaps, liability factors${ENV==='risk'?', finding text, record extract, reasoning, source citation and contributing factors':''}. Matter numbers match with or without punctuation.</p>`,
     body);
   drawer.querySelectorAll('.hitrow').forEach(r=>{
     r.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); openFinding(r.dataset.open);} });
@@ -2064,10 +2151,10 @@ function applyStage(){
   });
   $('#stagecount').textContent = STAGE_FILTER==='all' ? '' : `${shown} of ${total} views`;
 }
-document.querySelectorAll('.seg button').forEach(b=>{
+document.querySelectorAll('.stagebar .seg button').forEach(b=>{
   b.addEventListener('click',()=>{
     STAGE_FILTER=b.dataset.f;
-    document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    document.querySelectorAll('.stagebar .seg button').forEach(x=>x.setAttribute('aria-pressed', x===b));
     applyStage();
   });
 });
@@ -2248,6 +2335,662 @@ function renderAll(){
   priorityTable(); devTable();
   renderAttach(); renderProviders(); renderExposure(); renderExt();
 }
+
+/* ============================================================================
+   Build 1.5 — the seven items agreed with CHART on 13 November 2026.
+   Scope filtering, calendar range, two-mode search, provider pages,
+   per-role dashboard layout, and counsel / committee provisioning.
+   ============================================================================ */
+
+/* ---- 1. people in the record, named, including those who are not insured ---- */
+const MEM_LETTERS=['A','B','C','D','E','F','G','H'];
+const CRED=[['MD','Physician','insured'],['DO','Physician','insured'],
+            ['NP','Nurse practitioner','not insured'],['PA','Physician assistant','insured'],
+            ['CNM','Certified nurse midwife','not insured'],['RN','Registered nurse','insured'],
+            ['RT','Radiology technologist','contracted']];
+/* one surname per person, so a surname identifies a single individual */
+const SURNAMES=['Alvarez','Whelan','Boyd','Okafor','Lindqvist','Rahman','Castellano','Pryor',
+  'Mancini','Devlin','Ashford','Nakamura','Keating','Vasquez','Brennan','Ortiz','Hollis','Dumont',
+  'Sarkisian','Mbeki','Fontaine','Reinhardt','Calloway','Ibarra','Thorne','Adeyemi','Vuong','Halloran',
+  'Petrosyan','Beauchamp','Niemi','Escobar','Wainwright','Chaudhry','Marchetti','Oyelaran','Stovall',
+  'Leclerc','Bhattacharya','Quigley','Norrington','Abernathy','Solberg','Tran','Delacroix','Winslow',
+  'Mkhize','Rosenthal'];
+const GIVENS=['R.','T.','M.','J.','K.','L.','S.','D.','A.','P.','C.','E.'];
+const SPECIALTIES=['Emergency medicine','Internal / family medicine','General surgery',
+  'Obstetrics and gynecology','Radiology','Cardiology','Orthopedics','Nursing'];
+
+const PEOPLE=[];(function(){
+  let s=20261113; const r=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
+  let k=0;
+  MEM_LETTERS.forEach(mem=>{
+    for(let i=0;i<6;i++){
+      const c=CRED[Math.floor(r()*CRED.length)];
+      PEOPLE.push({
+        id:'P'+String(++k).padStart(3,'0'),
+        name:GIVENS[Math.floor(r()*GIVENS.length)]+' '+SURNAMES[(k-1)%SURNAMES.length],
+        cred:c[0], role:c[1], ins:c[2],
+        spec:SPECIALTIES[Math.floor(r()*SPECIALTIES.length)],
+        member:mem
+      });
+    }
+  });
+})();
+const personById=id=>PEOPLE.find(p=>p.id===id);
+
+/* ---- 2. attach people, assigned counsel and committee docket to every matter ---- */
+const FIRMS=['Weismann & Associates','Lourdes Byrne LLP','Hartwell Reed','Castellano Defense Group'];
+const ME_FIRM=FIRMS[0];
+(function(){
+  let s=20261114; const r=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
+  OPEN.forEach((m,idx)=>{
+    const pool=PEOPLE.filter(p=>p.member===m.member);
+    const picks=[];
+    const nmd=pool.filter(p=>p.role==='Physician');
+    if(nmd.length) picks.push({...nmd[Math.floor(r()*nmd.length)], named:true});
+    const others=pool.filter(p=>p.role!=='Physician');
+    const howMany=1+Math.floor(r()*2);
+    for(let i=0;i<howMany && others.length;i++){
+      const p=others[Math.floor(r()*others.length)];
+      if(!picks.some(x=>x.id===p.id)) picks.push({...p, named:false});
+    }
+    m.people=picks;
+    m.firm=FIRMS[Math.floor(r()*FIRMS.length)];
+    m.committee=r()<0.3;
+  });
+})();
+
+/* ---- 3. scope, period and role filtering ---- */
+let SCOPE='';                 /* '' = CHART-wide, else a member letter */
+let PROV='';                  /* '' = all providers, else a person id  */
+let PERIOD={kind:'all', label:'All matters', from:null, to:null};
+
+/* every open matter carries an age in months; give it the reported date that
+   age implies, so a calendar range filters on dates rather than on a lookback */
+const ISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY_ISO=ISO(new Date());
+(function(){
+  const now=new Date();
+  OPEN.forEach(m=>{
+    const d=new Date(now.getFullYear(), now.getMonth()-(m.ageM||1), Math.min(28, 1+((parseInt(String(m.id).replace(/\D/g,''),10)||1)%27)));
+    m.reported=ISO(d);
+  });
+})();
+
+function periodMonths(){
+  if(PERIOD.kind==='all') return 9999;
+  if(PERIOD.kind==='pytd') return new Date().getMonth()+1;
+  if(PERIOD.kind==='custom') return 9999;
+  return parseInt(PERIOD.kind,10)||24;
+}
+function inPeriod(m){
+  if(PERIOD.kind==='all') return true;
+  if(PERIOD.kind==='custom'){
+    if(!PERIOD.from||!PERIOD.to) return true;
+    return m.reported>=PERIOD.from && m.reported<=PERIOD.to;
+  }
+  return (m.ageM||0) <= periodMonths();
+}
+function roleAllows(m){
+  if(ROLE==='attorney')  return m.firm===ME_FIRM;
+  if(ROLE==='committee') return m.committee===true;
+  return true;
+}
+function inScope(m){
+  if(SCOPE && m.member!==SCOPE) return false;
+  if(PROV && !(m.people||[]).some(p=>p.id===PROV)) return false;
+  if(!inPeriod(m)) return false;
+  return roleAllows(m);
+}
+const SO=()=>OPEN.filter(inScope);
+
+/* counts derived from whatever is in scope, so every figure moves together */
+function tally(rows, keyFn){
+  const t={};
+  rows.forEach(m=>{ [].concat(keyFn(m)||[]).forEach(k=>{ if(k) t[k]=(t[k]||0)+1; }); });
+  return Object.entries(t).sort((a,b)=>b[1]-a[1]);
+}
+function scoped(){ return !!SCOPE||!!PROV||ROLE==='attorney'||ROLE==='committee'||PERIOD.kind!=='all'; }
+function derive(){
+  const rows=SO();
+  if(!scoped()) return {cats:CATS,factors:FACTORS,services:SERVICES,severity:SEVERITY,
+                        gaps:GAPS,liab:LIABILITY,age:AGE,rows};
+  const sevT=SEVERITY.map(([lab])=>[lab, rows.filter(m=>sevBandOf(m.sev)===lab).length]);
+  const ageT=AGE.map(([lab])=>[lab, rows.filter(m=>m.band===lab).length]);
+  return {
+    cats: tally(rows,m=>m.cat),
+    factors: tally(rows,m=>m.factors),
+    services: tally(rows,m=>m.service),
+    severity: sevT,
+    gaps: tally(rows,m=>m.gapTypes),
+    liab: tally(rows,m=>m.liab),
+    age: ageT,
+    rows
+  };
+}
+
+/* ---- 4. the scope banner, so a filtered page never reads as the whole book ---- */
+function scopeBanner(){
+  let el=$('#scopebar');
+  if(!el){
+    el=document.createElement('div'); el.className='scopebar'; el.id='scopebar';
+    const kp=$('#kpis'); kp.parentNode.insertBefore(el, kp);
+  }
+  const bits=[];
+  if(SCOPE) bits.push(`<b>Member Hospital ${SCOPE}</b> only`);
+  if(PROV){ const p=personById(PROV); if(p) bits.push(`matters naming <b>${esc(p.name)}, ${esc(p.cred)}</b>`); }
+  if(PERIOD.kind!=='all') bits.push(`period <b>${esc(PERIOD.label)}</b>`);
+  if(ROLE==='attorney')  bits.push(`assigned to <b>${esc(ME_FIRM)}</b>`);
+  if(ROLE==='committee') bits.push(`on the <b>claims review committee</b> docket`);
+  if(!bits.length){ el.hidden=true; return; }
+  el.hidden=false;
+  el.innerHTML=`<div>Showing ${bits.join(', ')}. <b>${SO().length}</b> of ${OPEN.length} open matters.
+    Comparisons stay against the full CHART book, so the basis of comparison does not shift.
+    ${SCOPE||PROV?'Trend and membership views remain CHART-wide and are labelled where they do.':''}</div>`;
+}
+
+/* ---- 5. headline measures recomputed for what is in scope ---- */
+function kpiStrip(){
+  const rows=SO();
+  if(!scoped()){
+    const K=ENV==='risk'?KPI_RISK:KPI_CLAIMS;
+    $('#kpis').innerHTML=K.map((k,i)=>`<button class="kpi" data-kpi="${i}" type="button">
+      <span class="lab">${esc(k.lab)}</span>
+      <div class="val num">${esc(k.val)}${k.sub?`<small>${esc(k.sub)}</small>`:''}</div>
+      <div class="delta ${k.cls||''}">${esc(k.d)}</div></button>`).join('');
+    return;
+  }
+  const sup=rows.filter(m=>m.grade==='supported').length;
+  const soc=rows.filter(m=>m.soc).length;
+  const gaps=rows.filter(m=>m.gaps>0).length;
+  const sig=rows.filter(m=>m.sig).length;
+  const mem=SCOPE?MEMBERS.find(x=>x.m==='Member Hospital '+SCOPE):null;
+  const K = ENV==='risk' ? [
+    {lab:'Open Matters In Scope', val:String(rows.length), d:SCOPE?`Member ${SCOPE}`:'Filtered view'},
+    {lab:'Supported Findings', val:String(sup), d:rows.length?Math.round(sup/rows.length*100)+'% of matters in scope':'—'},
+    {lab:'Standard-of-Care Issues', val:String(soc), d:'carrying a potential concern'},
+    {lab:'Awaiting Disposition', val:String(Math.min(rows.length, Math.max(1,Math.round(rows.length*0.5)))), d:'target 10 business days'},
+    {lab:'Rate Per 100 Matters', val:mem?mem.rate.toFixed(1):'—', d:mem?(mem.rate>18.4?'above CHART mean 18.4':'below CHART mean 18.4'):'CHART mean 18.4', cls:mem&&mem.rate>18.4?'up':''},
+    {lab:'Information Gaps', val:String(gaps), d:'matters affected'}
+  ] : [
+    {lab:'Open Matters In Scope', val:String(rows.length), d:SCOPE?`Member ${SCOPE}`:'Filtered view'},
+    {lab:'Escalation Signals', val:String(sig), d:'matters flagged'},
+    {lab:'Information Gaps', val:String(gaps), d:'matters affected'},
+    {lab:'On Committee Docket', val:String(rows.filter(m=>m.committee).length), d:'for review'},
+    {lab:'Assigned To Counsel', val:String(new Set(rows.map(m=>m.firm)).size), d:'firms with matters in scope'},
+    {lab:'Median Severity', val:rows.length?String(rows.map(m=>m.sev).sort((a,b)=>a-b)[Math.floor(rows.length/2)]):'—', d:'of 9'}
+  ];
+  $('#kpis').innerHTML=K.map(k=>`<button class="kpi" type="button" disabled style="cursor:default">
+    <span class="lab">${esc(k.lab)}</span><div class="val num">${esc(k.val)}</div>
+    <div class="delta ${k.cls||''}">${esc(k.d)}</div></button>`).join('');
+}
+
+/* ---- 6. provider page ---- */
+function openProvider(id){
+  const p=personById(id); if(!p) return;
+  const rows=OPEN.filter(m=>(m.people||[]).some(x=>x.id===id));
+  const named=rows.filter(m=>(m.people||[]).some(x=>x.id===id&&x.named)).length;
+  drillDrawer('Clinician or advanced practice provider', p.name+', '+p.cred,
+    `<div class="bt"><b>${rows.length}</b> matters name this person</div>
+     <div class="pgrid" style="margin:0 0 12px">
+       <span style="color:var(--muted)">Role</span><span>${esc(p.role)}</span>
+       <span style="color:var(--muted)">Specialty</span><span>${esc(p.spec)}</span>
+       <span style="color:var(--muted)">Employing member</span><span>Member Hospital ${esc(p.member)}</span>
+       <span style="color:var(--muted)">Coverage status</span><span>${
+         p.ins==='insured'?'<span class="chip pso">CHART member insured</span>'
+         :p.ins==='not insured'?'<span class="chip sup">Not insured by CHART</span>'
+         :'<span class="chip rec">Contracted, status unconfirmed</span>'}</span>
+       <span style="color:var(--muted)">Named in the claim</span><span>${named} of ${rows.length}</span>
+     </div>`,
+    mattersTable(rows.filter(inScope).length?rows.filter(inScope):rows)
+    + `<p class="note" style="margin-top:10px">A physician holding privileges at a second member is recorded against the employing member only. Matters are listed where the record names this person, whether or not they are named in the claim.</p>
+       <p class="note">Identification of involvement only. The platform does not score, rank or evaluate any individual, and makes no credentialing or peer-review determination (parameters P.3 and P.5).</p>`);
+}
+
+/* ---- 7. two-mode search, with the matching tightened ---- */
+let QMODE='record';
+/* Identifier matching. Punctuation is ignored on both sides, so CH-2411 is found
+   by CH2411, ch 2411 or 2411. Fragments under three characters must match a whole
+   token, which is what stops a two-digit entry returning most of the book. */
+function tokenHit(hay, q){
+  const h=String(hay).toLowerCase();
+  const norm=x=>x.replace(/[^a-z0-9]+/g,'');
+  const hn=norm(h), qn=norm(q);
+  if(!qn) return false;
+  if(h===q || hn===qn) return true;
+  const toks=h.split(/[^a-z0-9]+/).filter(Boolean);
+  if(toks.some(t=>t===qn)) return true;
+  if(qn.length>=3 && toks.some(t=>t.startsWith(qn))) return true;
+  if(qn.length>=4 && hn.endsWith(qn)) return true;
+  return false;
+}
+searchCorpus=function(){
+  const docs=[];
+  OPEN.forEach(m=>{
+    const t=m.tpl||{};
+    docs.push({id:m.id, kind:'open', member:m.member, sev:m.sev, grade:m.grade,
+      title:(t.title||m.cat), sub:'Member Hospital '+m.member+' · '+m.service+' · open '+m.age,
+      rec:[['Matter number', m.id, 'tok'],['Document ID', docIdOf(m.id), 'tok'],
+           ['Person named in the matter',(m.people||[]).map(p=>p.name+', '+p.cred).join(' · '),'tok'],
+           ['Member hospital','Member Hospital '+m.member,'tok']],
+      ent:[['Member hospital','Member Hospital '+m.member,'tok'],
+           ['Responsible service', m.service,'sub'],
+           ['Allegation category', m.cat,'sub'],
+           ['Clinical severity','severity '+m.sev+' '+sevBandOf(m.sev),'sub'],
+           ['Evidentiary grade', m.grade,'tok'],
+           ['Matter age', m.age,'tok'],
+           ['Information gaps',(m.gapTypes||[]).join(' '),'sub'],
+           ['Liability factor',(m.liab||[]).join(' '),'sub'],
+           ['Assigned counsel', m.firm,'sub'],
+           ['Person in the record',(m.people||[]).map(p=>p.name+' '+p.cred+' '+p.role).join(' · '),'sub']],
+      clin:[['Finding', t.title||'','sub'],['Record extract', t.text||'','sub'],
+            ['Reasoning', t.why||'','sub'],['Source citation', t.src||'','sub'],
+            ['Contributing factors',(m.factors||[]).join(' '),'sub']]});
+  });
+  COMPARABLES.forEach(c=>{
+    docs.push({id:c.id, kind:'closed', title:'Closed matter — '+c.out,
+      sub:c.yr+' · '+c.dims.join(' · '),
+      rec:[['Matter number', c.id,'tok'],['Year', c.yr,'tok']],
+      ent:[['Year', c.yr,'tok'],['Comparable on', c.dims.join(' '),'sub'],
+           ['Outcome', c.out,'sub'],['Clinical finding (closed)', c.clin,'sub']],
+      clin:[]});
+  });
+  return docs;
+};
+let WIDENED=false;
+runSearch=function(raw){
+  const q=String(raw||'').trim().toLowerCase();
+  if(q.length<2) return [];
+  CORPUS = CORPUS || searchCorpus();
+  WIDENED=false;
+  let out=scan(q, QMODE==='record');
+  /* a quick record lookup that finds no identifier widens to the whole record
+     rather than dead-ending, and says so */
+  if(!out.length && QMODE==='record'){
+    out=scan(q, false);
+    WIDENED=out.length>0;
+  }
+  return out;
+};
+function scan(q, recordOnly){
+  const out=[];
+  CORPUS.forEach(d=>{
+    const pool = recordOnly
+      ? d.rec
+      : d.rec.concat(d.ent, ENV==='risk' ? d.clin : []);
+    const why=[];
+    pool.forEach(([name,val,mode])=>{
+      if(!val) return;
+      const s=String(val);
+      const hit = mode==='tok' ? tokenHit(s,q) : s.toLowerCase().includes(q);
+      if(!hit) return;
+      const i=s.toLowerCase().indexOf(q);
+      const at=i<0?0:i;
+      const from=Math.max(0,at-26), to=Math.min(s.length,at+q.length+34);
+      why.push({name, snip:(from?'…':'')+s.slice(from,at)+'\u0001'+s.slice(at,at+q.length)+'\u0002'+s.slice(at+q.length,to)+(to<s.length?'…':'')});
+    });
+    if(why.length) out.push({d, why});
+  });
+  out.sort((a,b)=>{
+    const an=a.why.some(w=>w.name==='Matter number')?0:1, bn=b.why.some(w=>w.name==='Matter number')?0:1;
+    return an-bn || b.why.length-a.why.length;
+  });
+  return out;
+}
+const _openSearch=openSearch;
+openSearch=function(raw){
+  const q=String(raw||'').trim();
+  if(QMODE==='global'){
+    const ql=q.toLowerCase();
+    const hits=PEOPLE.filter(p=>p.name.toLowerCase().includes(ql)||p.cred.toLowerCase()===ql
+                 ||p.role.toLowerCase().includes(ql)||p.spec.toLowerCase().includes(ql)
+                 ||tokenHit(p.name+' '+p.cred, ql));
+    if(hits.length){
+      const rowsFor=p=>OPEN.filter(m=>(m.people||[]).some(x=>x.id===p.id)).length;
+      drillDrawer('Global search', q,
+        `<div class="bt"><b>${hits.length}</b> people in the record match</div>
+         <p class="note" style="margin:0 0 10px">Anyone named in the record, whether or not they are insured by CHART. Select a person for their matters.</p>`,
+        `<div class="tscroll"><table><thead><tr><th>Person</th><th>Role</th><th>Member</th><th>Coverage</th><th class="r">Matters</th></tr></thead>
+         <tbody>${hits.map(p=>`<tr class="clickable" data-person="${esc(p.id)}" tabindex="0">
+           <td><b>${esc(p.name)}</b>, ${esc(p.cred)}<div class="note" style="margin:2px 0 0">${esc(p.spec)}</div></td>
+           <td style="color:var(--ink-2)">${esc(p.role)}</td>
+           <td>Member ${esc(p.member)}</td>
+           <td>${p.ins==='insured'?'<span class="chip pso">Insured</span>':p.ins==='not insured'?'<span class="chip sup">Not insured</span>':'<span class="chip rec">Contracted</span>'}</td>
+           <td class="r num">${rowsFor(p)}</td></tr>`).join('')}</tbody></table></div>
+         <p class="note" style="margin-top:10px">Identification only. No scoring, ranking or evaluation of any individual.</p>`);
+      drawer.querySelectorAll('tr[data-person]').forEach(tr=>{
+        tr.addEventListener('click',()=>openProvider(tr.dataset.person));
+        tr.addEventListener('keydown',e=>{ if(e.key==='Enter') openProvider(tr.dataset.person); });
+      });
+      return;
+    }
+  }
+  _openSearch(raw);
+  if(WIDENED){
+    const bt=drawer.querySelector('.bt');
+    if(bt){
+      const n=document.createElement('div'); n.className='srchnote';
+      n.innerHTML='<div><b>No matter carries that identifier, so the search widened to the whole record.</b> '+
+        'A quick record lookup reads matter numbers, document IDs, member hospitals and the people named in each matter. '+
+        'The results below also draw on service line, allegation category, severity, grade, counsel'+
+        (ENV==='risk'?' and the text of the finding itself.':'.')+'</div>';
+      bt.parentNode.insertBefore(n, bt.nextSibling);
+    }
+  }
+};
+
+/* ---- 8. per-user, per-role dashboard layout ---- */
+let CUST=false;
+const layoutKey=()=>'chart_layout_'+ROLE;
+function readLayout(){ try{ return JSON.parse(localStorage.getItem(layoutKey())||'null'); }catch(e){ return null; } }
+function writeLayout(o){ try{ localStorage.setItem(layoutKey(), JSON.stringify(o)); }catch(e){} }
+function cardKey(c){ const h=c.querySelector('header h2'); return h?h.textContent.trim():''; }
+function applyLayout(){
+  const sec=$('#overview'); if(!sec) return;
+  const lay=readLayout(); if(!lay) return;
+  (lay.hidden||[]).forEach(k=>{
+    [...sec.querySelectorAll('.card')].forEach(c=>{ if(cardKey(c)===k) c.classList.add('hid'); });
+  });
+  (lay.order||[]).slice().reverse().forEach(k=>{
+    const c=[...sec.querySelectorAll('.card')].find(x=>cardKey(x)===k);
+    if(c && c.parentNode) c.parentNode.insertBefore(c, c.parentNode.firstChild);
+  });
+}
+function renderCustomize(){
+  const sec=$('#overview'); if(!sec) return;
+  sec.querySelectorAll('.custbar').forEach(b=>b.remove());
+  sec.querySelectorAll('.card').forEach(c=>c.classList.toggle('cust', CUST));
+  $('#customize').textContent = CUST ? 'Done' : 'Customize this page';
+  let hid=$('#hidlist'); if(hid) hid.remove();
+  if(!CUST) return;
+  sec.querySelectorAll('.card').forEach(c=>{
+    const bar=document.createElement('div'); bar.className='custbar';
+    bar.innerHTML='<button data-a="up">Move up</button><button data-a="down">Move down</button><button data-a="hide">Hide</button>';
+    c.insertBefore(bar, c.firstChild);
+    bar.addEventListener('click',e=>{
+      const a=e.target.dataset.a; if(!a) return;
+      const p=c.parentNode;
+      if(a==='up' && c.previousElementSibling) p.insertBefore(c, c.previousElementSibling);
+      if(a==='down' && c.nextElementSibling) p.insertBefore(c.nextElementSibling, c);
+      if(a==='hide') c.classList.add('hid');
+      saveLayout(); renderCustomize();
+    });
+  });
+  const lay=readLayout()||{};
+  const box=document.createElement('div'); box.className='hidlist'; box.id='hidlist';
+  const hiddenCards=[...sec.querySelectorAll('.card.hid')];
+  box.innerHTML = hiddenCards.length
+    ? 'Hidden: '+hiddenCards.map(c=>`<button data-k="${esc(cardKey(c))}">${esc(cardKey(c))} &times;</button>`).join('')
+    : '<span style="color:var(--muted);font-size:11px">Nothing hidden. Changes are saved for the '+esc(ROLE)+' role on this browser.</span>';
+  sec.appendChild(box);
+  box.addEventListener('click',e=>{
+    const k=e.target.dataset.k; if(!k) return;
+    [...sec.querySelectorAll('.card')].forEach(c=>{ if(cardKey(c)===k) c.classList.remove('hid'); });
+    saveLayout(); renderCustomize();
+  });
+}
+function saveLayout(){
+  const sec=$('#overview'); if(!sec) return;
+  writeLayout({
+    order:[...sec.querySelectorAll('.card')].map(cardKey),
+    hidden:[...sec.querySelectorAll('.card.hid')].map(cardKey)
+  });
+}
+
+/* ---- 9. wire the controls ---- */
+function refresh(){ scopeBanner(); kpiStrip(); renderAll(); applyStage(); }
+
+$('#scope').addEventListener('change',e=>{ SCOPE=e.target.value; CORPUS=null; refresh(); });
+$('#provsel').addEventListener('change',e=>{ PROV=e.target.value; refresh(); });
+/* ---- the date range calendar ------------------------------------------- */
+const MNAME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PRESETS=[['all','All matters'],['pytd','Policy year to date'],['custom','Custom date range']];
+const presetLabel=k=>(PRESETS.find(p=>p[0]===k)||[,'All matters'])[1];
+const fmtD=s=>{ if(!s) return ''; const p=s.split('-'); return (+p[2])+' '+MNAME[+p[1]-1].slice(0,3)+' '+p[0]; };
+let CAL={anchor:new Date(), a:null, b:null};
+
+function monthGrid(y,mo){
+  const start=new Date(y,mo,1).getDay(), days=new Date(y,mo+1,0).getDate();
+  let cells='';
+  for(let i=0;i<start;i++) cells+='<span class="cd pad"></span>';
+  for(let d=1;d<=days;d++){
+    const s=ISO(new Date(y,mo,d)), cls=['cd'];
+    if(CAL.a&&s===CAL.a) cls.push('sel','selA');
+    if(CAL.b&&s===CAL.b) cls.push('sel','selB');
+    if(CAL.a&&CAL.b&&s>CAL.a&&s<CAL.b) cls.push('inr');
+    if(s===TODAY_ISO) cls.push('tod');
+    cells+='<button type="button" class="'+cls.join(' ')+'" data-d="'+s+'">'+d+'</button>';
+  }
+  return '<div class="calm"><div class="calmh">'+MNAME[mo]+' '+y+'</div><div class="calg">'+
+    ['S','M','T','W','T','F','S'].map(x=>'<span class="cdw">'+x+'</span>').join('')+cells+'</div></div>';
+}
+function renderCal(){
+  const y=CAL.anchor.getFullYear(), mo=CAL.anchor.getMonth(), nx=new Date(y,mo+1,1);
+  const a=CAL.a?fmtD(CAL.a):'<span class="calph">Start date</span>';
+  const b=CAL.b?fmtD(CAL.b):'<span class="calph">End date</span>';
+  $('#perpop').innerHTML=
+   '<div class="calwrap"><div class="calpre"><div class="calpl">Period</div>'+
+     PRESETS.map(p=>'<button type="button" class="calp'+(PERIOD.kind===p[0]&&(p[0]==='custom'||!CAL.a)?' on':'')+'" data-p="'+p[0]+'">'+p[1]+'</button>').join('')+
+   '</div><div class="calmain">'+
+     '<div class="calnav"><span class="calnbs">'+
+         '<button type="button" class="calnb" data-n="-12" aria-label="Previous year" title="Back one year">&laquo;</button>'+
+         '<button type="button" class="calnb" data-n="-1" aria-label="Previous month" title="Back one month">&lsaquo;</button></span>'+
+       '<span class="calsel">'+a+'<span class="caldash">to</span>'+b+'</span>'+
+       '<span class="calnbs"><button type="button" class="calnb" data-n="1" aria-label="Next month" title="Forward one month">&rsaquo;</button>'+
+         '<button type="button" class="calnb" data-n="12" aria-label="Next year" title="Forward one year">&raquo;</button></span></div>'+
+     '<div class="calms">'+monthGrid(y,mo)+monthGrid(nx.getFullYear(),nx.getMonth())+'</div>'+
+     '<div class="calft"><button type="button" class="ctl" data-c="clear">Clear</button>'+
+       '<button type="button" class="ctl" data-c="def" title="Use this range whenever you sign in">Set as my default</button>'+
+       '<button type="button" class="ctl calgo" data-c="apply"'+(CAL.a&&CAL.b?'':' disabled')+'>Apply range</button>'+
+     '</div></div></div>';
+}
+function periodLabel(){
+  $('#periodlab').textContent = PERIOD.kind==='custom' && PERIOD.from && PERIOD.to
+    ? fmtD(PERIOD.from)+' to '+fmtD(PERIOD.to) : PERIOD.label;
+}
+function placeCal(){
+  const r=$('#periodbtn').getBoundingClientRect(), p=$('#perpop');
+  p.style.top=(r.bottom+6)+'px';
+  const w=p.offsetWidth||600;
+  p.style.left=Math.max(10, Math.min(r.left, window.innerWidth-w-12))+'px';
+}
+function openCal(){
+  CAL.anchor = new Date(CAL.b||CAL.a||TODAY_ISO);
+  CAL.anchor = new Date(CAL.anchor.getFullYear(), CAL.anchor.getMonth()-1, 1);
+  renderCal(); $('#perpop').hidden=false; placeCal();
+  $('#periodbtn').setAttribute('aria-expanded','true');
+}
+function closeCal(){ $('#perpop').hidden=true; $('#periodbtn').setAttribute('aria-expanded','false'); }
+
+$('#periodbtn').addEventListener('click',e=>{
+  e.stopPropagation();
+  $('#perpop').hidden ? openCal() : closeCal();
+});
+$('#perpop').addEventListener('click',e=>{
+  e.stopPropagation();
+  const nb=e.target.closest('.calnb');
+  if(nb){ CAL.anchor=new Date(CAL.anchor.getFullYear(), CAL.anchor.getMonth()+(+nb.dataset.n), 1);
+          renderCal(); return; }
+  const pr=e.target.closest('.calp');
+  if(pr){
+    /* custom is not a period in itself, it clears the grid so dates can be picked */
+    if(pr.dataset.p==='custom'){ CAL.a=CAL.b=null; renderCal(); return; }
+    PERIOD={kind:pr.dataset.p, label:presetLabel(pr.dataset.p), from:null, to:null};
+    CAL.a=CAL.b=null; periodLabel(); closeCal(); CORPUS=null; refresh(); return;
+  }
+  const cd=e.target.closest('.cd[data-d]');
+  if(cd){ const s=cd.dataset.d;
+          if(!CAL.a||CAL.b){ CAL.a=s; CAL.b=null; }
+          else if(s<CAL.a){ CAL.b=CAL.a; CAL.a=s; }
+          else CAL.b=s;
+          renderCal(); return; }
+  const c=(e.target.closest('[data-c]')||{}).dataset;
+  if(!c) return;
+  if(c.c==='clear'){ CAL.a=CAL.b=null; renderCal(); return; }
+  if(c.c==='apply'){
+    if(!CAL.a||!CAL.b) return;
+    PERIOD={kind:'custom', from:CAL.a, to:CAL.b, label:fmtD(CAL.a)+' to '+fmtD(CAL.b)};
+    periodLabel(); closeCal(); CORPUS=null; refresh(); return;
+  }
+  if(c.c==='def'){
+    const pend={kind:PERIOD.kind, label:PERIOD.label, from:CAL.a, to:CAL.b};
+    if(CAL.a&&CAL.b){ pend.kind='custom'; pend.label=fmtD(CAL.a)+' to '+fmtD(CAL.b); }
+    try{ localStorage.setItem('chart_period', JSON.stringify(pend)); }catch(err){}
+    const btn=e.target.closest('[data-c]');
+    btn.textContent='Saved as your default'; btn.disabled=true;
+    setTimeout(()=>{ btn.textContent='Set as my default'; btn.disabled=false; },1800);
+  }
+});
+/* hover preview of the range between the chosen start and the day under the pointer */
+$('#perpop').addEventListener('mouseover',e=>{
+  const cd=e.target.closest('.cd[data-d]');
+  if(!cd||!CAL.a||CAL.b) return;
+  const h=cd.dataset.d, lo=CAL.a<h?CAL.a:h, hi=CAL.a<h?h:CAL.a;
+  $('#perpop').querySelectorAll('.cd[data-d]').forEach(c=>{
+    const s=c.dataset.d;
+    c.classList.toggle('inr', s>lo&&s<hi);
+    c.classList.toggle('selB', s===h&&s!==CAL.a);
+    c.classList.toggle('sel', s===CAL.a||s===h);
+  });
+});
+document.addEventListener('click',()=>{ if(!$('#perpop').hidden) closeCal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#perpop').hidden) closeCal(); });
+window.addEventListener('resize',()=>{ if(!$('#perpop').hidden) placeCal(); });
+document.querySelectorAll('.seg.qmode button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    QMODE=b.dataset.qm;
+    document.querySelectorAll('.seg.qmode button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    $('#q').placeholder = QMODE==='record' ? 'Find a matter…' : 'Find a person, a category, anything…';
+    const v=$('#q').value.trim(); if(v.length>=2) openSearch(v);
+  });
+});
+$('#customize').addEventListener('click',()=>{ CUST=!CUST; renderCustomize(); });
+
+/* provider selector is populated from the people actually in the record */
+(function(){
+  const sel=$('#provsel');
+  PEOPLE.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{
+    const o=document.createElement('option');
+    o.value=p.id; o.textContent=`${p.name}, ${p.cred} · Member ${p.member}`;
+    sel.appendChild(o);
+  });
+})();
+
+/* restore the user's saved default period */
+(function(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem('chart_period')||'null'); }catch(e){}
+  if(!d) return;
+  if(d.kind==='custom' && d.from && d.to){
+    CAL.a=d.from; CAL.b=d.to;
+    PERIOD={kind:'custom', from:d.from, to:d.to, label:fmtD(d.from)+' to '+fmtD(d.to)};
+  } else if(d.kind==='all'||d.kind==='pytd'){
+    PERIOD={kind:d.kind, label:presetLabel(d.kind), from:null, to:null};
+  } else {
+    PERIOD={kind:'all', label:'All matters', from:null, to:null};
+  }
+  periodLabel();
+})();
+
+/* ---- 10. redraw everything from what is in scope ---- */
+const _renderAll=renderAll;
+renderAll=function(){
+  const d=derive();
+  const byCat=(l,v)=>drillBy('Clinical category',l,v,'findings in scope',m=>m.cat===l&&inScope(m));
+  hbar('#c-cat',d.cats,{aria:'Findings by clinical category',onBar:byCat});
+  hbar('#c-cat-mini',d.cats.slice(0,5),{labW:200,aria:'Leading clinical categories',onBar:byCat});
+  hbar('#c-factor',d.factors,{labW:190,unit:scoped()?'':'%',aria:'Contributing factors',
+    onBar:(l,v)=>drillBy('Contributing factor',l,v,'matters carry this factor',m=>m.factors.includes(l)&&inScope(m))});
+  hbar('#c-service',d.services,{labW:170,aria:'Findings by responsible service',
+    onBar:(l,v)=>drillBy('Responsible service',l,v,'matters in scope',m=>m.service===l&&inScope(m))});
+  hbar('#c-gaps',d.gaps,{labW:190,aria:'Information gaps',
+    onBar:(l,v)=>drillBy('Information gap',l,v,'matters affected',m=>m.gapTypes.includes(l)&&inScope(m))});
+  hbar('#c-liab',d.liab,{labW:210,aria:'Liability factors',
+    onBar:(l,v)=>drillBy('Liability factor',l,v,'matters carry this factor',m=>m.liab.includes(l)&&inScope(m))});
+  vbar('#c-sev',d.severity,{aria:'Clinical severity distribution',
+    onBar:l=>drillBy('Clinical severity of injury',l,(d.severity.find(r=>r[0]===l)||[0,0])[1],'matters at this severity',m=>sevBandOf(m.sev)===l&&inScope(m))});
+  vbar('#c-age',d.age,{aria:'Open matter age',onBar:openBand});
+  lines('#c-trend',QUARTERS,TREND);
+  lolli('#c-members',MEMBERS);
+  impact('#c-impact',IMPACT);
+  priorityTable(); devTable();
+  renderAttach(); renderProviders(); renderExposure(); renderExt();
+  /* label the views that stay CHART-wide whatever the scope */
+  [['#c-trend','Trend is reported CHART-wide. Member and provider scope do not apply to it.'],
+   ['#c-members','Every member is shown so the selected member can be read against the others.'],
+   ['#c-impact','Initiative impact is reported CHART-wide.']].forEach(([sel,msg])=>{
+    const el=$(sel); if(!el||!scoped()) return;
+    if(!el.querySelector('.scopenote')){
+      const p=document.createElement('p'); p.className='note scopenote'; p.textContent=msg; el.appendChild(p);
+    }
+  });
+};
+
+/* matter tables follow the scope too */
+priorityTable=function(){
+  const rows=SO().filter(f=>f.grade==='supported').slice(0,6);
+  $('#t-priority').innerHTML=`<thead><tr><th>Matter</th><th>Finding</th><th>Grade</th><th class="r">Severity</th></tr></thead>
+    <tbody>${rows.length?rows.map(f=>`<tr class="clickable" data-id="${f.id}" tabindex="0">
+      <td><span class="mono">${f.id}</span><br><span style="color:var(--muted);font-size:11px">Member ${f.member} · ${esc(f.age)}</span></td>
+      <td><button class="rowbtn">${esc((f.tpl||{}).title||f.cat)}</button><br><span style="color:var(--muted);font-size:11px">${esc(f.cat)}</span></td>
+      <td>${gradeChip(f.grade)} ${socChip(f.soc)}</td>
+      <td class="r"><span class="sev"><span class="sevbar"><i style="width:${f.sev*10}%;background:var(${SEVCOL(f.sev)})"></i></span><span class="num">${f.sev}</span></span></td>
+    </tr>`).join(''):'<tr><td colspan="4" style="color:var(--muted)">No matters in scope.</td></tr>'}</tbody>`;
+};
+devTable=function(){
+  const rows=SO().slice(0,14);
+  $('#t-dev').innerHTML=`<thead><tr><th>Matter</th><th>Service</th><th>Finding</th><th>Grade</th><th class="r">Gaps</th><th class="r">Severity</th></tr></thead>
+    <tbody>${rows.length?rows.map(f=>`<tr class="clickable" data-id="${f.id}" tabindex="0">
+      <td><span class="mono">${f.id}</span>${f.isNew?' <span class="chip new">New</span>':''}<br>
+        <span style="color:var(--muted);font-size:11px">Member ${f.member} · ${esc(f.age)}${f.sig?' · <span style="color:var(--critical-ink)">escalation signal</span>':''}</span></td>
+      <td>${esc(f.service)}</td>
+      <td><button class="rowbtn">${esc((f.tpl||{}).title||f.cat)}</button><br><span style="color:var(--muted);font-size:11px">${esc(f.cat)}</span></td>
+      <td>${gradeChip(f.grade)}${f.soc?'<br>'+socChip(f.soc):''}</td>
+      <td class="r num">${f.gaps||'—'}</td>
+      <td class="r"><span class="sev"><span class="sevbar"><i style="width:${f.sev*10}%;background:var(${SEVCOL(f.sev)})"></i></span><span class="num">${f.sev}</span></span></td>
+    </tr>`).join(''):'<tr><td colspan="6" style="color:var(--muted)">No matters in scope.</td></tr>'}</tbody>`;
+};
+
+/* the clinicians card now draws on the named people in the record */
+renderProviders=function(){
+  const el=$('#t-providers'); if(!el) return;
+  const rows=[];
+  SO().slice(0,8).forEach(m=>(m.people||[]).forEach(p=>rows.push({m,p})));
+  el.innerHTML=`<thead><tr><th>Matter</th><th>Person</th><th>Role</th><th>Named in claim</th><th>Coverage status</th><th>Employing member</th></tr></thead>
+   <tbody>${rows.length?rows.slice(0,12).map(({m,p})=>`<tr class="clickable" data-person="${esc(p.id)}" tabindex="0">
+     <td><span class="mono">${esc(m.id)}</span></td>
+     <td style="font-weight:500">${esc(p.name)}, ${esc(p.cred)}<div class="note" style="margin:2px 0 0">${esc(p.spec)}</div></td>
+     <td style="color:var(--ink-2)">${esc(p.role)}</td>
+     <td>${p.named?'<span class="chip">Named</span>':'<span class="chip sup">Not named</span>'}</td>
+     <td>${p.ins==='insured'?'<span class="chip pso">CHART member insured</span>'
+        :p.ins==='not insured'?'<span class="chip sup">Not insured by CHART</span>'
+        :'<span class="chip rec">Contracted, status unconfirmed</span>'}</td>
+     <td>Member ${esc(p.member)}</td></tr>`).join('')
+     :'<tr><td colspan="6" style="color:var(--muted)">No matters in scope.</td></tr>'}</tbody>`;
+  el.querySelectorAll('tr[data-person]').forEach(tr=>{
+    tr.addEventListener('click',ev=>{ ev.stopPropagation(); openProvider(tr.dataset.person); });
+    tr.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.stopPropagation(); openProvider(tr.dataset.person); } });
+  });
+};
+
+/* role changes re-scope the page and reload that role's saved layout */
+const _applyRole=applyRole;
+applyRole=function(){
+  _applyRole();
+  const restricted = ROLE==='attorney'||ROLE==='committee';
+  $('#scope').disabled = restricted;
+  $('#provsel').disabled = ROLE==='attorney';
+  CORPUS=null;
+  [...$('#overview').querySelectorAll('.card')].forEach(c=>c.classList.remove('hid'));
+  applyLayout();
+  refresh();
+};
+const _applyEnv=applyEnv;
+applyEnv=function(){ _applyEnv(); scopeBanner(); kpiStrip(); applyLayout(); };
+
+ROLE_ENVS.attorney=['claims'];
+ROLE_ENVS.committee=['claims'];
+PROV_TEXT.attorney='You are provisioned as outside counsel. Only matters assigned to your firm are reachable, and only in the Claims and Litigation environment. The patient safety phase is locked.';
+PROV_TEXT.committee='You are provisioned to the claims review committee. Only matters on the committee docket are reachable, and only in the Claims and Litigation environment.';
+
 renderAll();
 applyEnv();
 applyRole();

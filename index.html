@@ -388,6 +388,44 @@ details.doc > summary:focus-visible{outline:2px solid var(--accent); outline-off
 @media (max-width:820px){ .calwrap{grid-template-columns:1fr} .calms{flex-direction:column; gap:10px}
   .calpre{flex-direction:row; flex-wrap:wrap; border-right:0; border-bottom:1px solid var(--line)}
   .calpre .calpl{display:none} }
+/* claim memorandum */
+.drawer.wide{width:min(1120px, 96vw)}
+.memo{font-size:12.5px}
+.memo h4{margin:0 0 3px}
+.memohead{display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; margin-bottom:10px}
+.memotitle{font-size:15px; font-weight:700; color:var(--ink)}
+.memoconf{font-size:10px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; color:var(--warn-ink, #8a5a00)}
+.msec{border-top:1px solid var(--line); padding:12px 0 2px}
+.msec:first-of-type{border-top:0}
+.msec > h5{margin:0 0 8px; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
+.msec > h5 b{color:var(--ink); font-size:11.5px; letter-spacing:0; text-transform:none; margin-right:6px}
+.mgrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:3px 22px}
+.mgrid.one{grid-template-columns:1fr}
+.mrow{display:grid; grid-template-columns:186px 1fr; gap:10px; padding:4px 0;
+  border-bottom:1px solid var(--line-soft); align-items:baseline}
+.mrow dt{color:var(--muted); font-size:11.5px}
+.mrow dd{margin:0; color:var(--ink)}
+.msrc{display:inline-block; margin-left:7px; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:1px 5px; white-space:nowrap}
+.msrc.plat{color:var(--accent); border-color:var(--accent-line); background:var(--accent-soft)}
+.mawait{color:var(--muted); font-style:italic}
+.mblock{display:inline-block; font-size:11.5px; color:var(--muted);
+  border-left:2px solid var(--line); padding-left:8px}
+.memo table{width:100%; border-collapse:collapse; font-size:11.5px}
+.memo th{text-align:left; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+  font-weight:700; padding:5px 8px 5px 0; border-bottom:1px solid var(--line)}
+.memo td{padding:5px 8px 5px 0; border-bottom:1px solid var(--line-soft); vertical-align:top}
+.memo td.r, .memo th.r{text-align:right}
+.mbox{display:inline-block; width:11px; height:11px; border:1.4px solid var(--line); border-radius:3px;
+  margin-right:7px; vertical-align:-1px}
+.mact{padding:3px 0; color:var(--ink-2)}
+.memonote{font-size:11.5px; color:var(--muted); margin:8px 0 0; line-height:1.5}
+.memobar{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 12px}
+.mstat{font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  border-radius:5px; padding:2px 7px; border:1px solid var(--line); color:var(--ink-2); background:var(--surface-2)}
+.mstat.due{background:#fdf0e3; border-color:#f0cf9f; color:#8a5a00}
+.mstat.rev{background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent)}
+.mstat.app{background:#e8f4ec; border-color:#aed9bd; color:#1d6b3c}
 .seg.qmode button{font-size:11.5px; padding:4px 9px}
 .seg.qmode button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
 .scopebar{display:flex; gap:9px; align-items:flex-start; border-radius:9px; padding:9px 12px; font-size:12px;
@@ -593,6 +631,11 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
         <p class="lead">What arrived, was converted and was analyzed. Re-analysis runs overnight.</p>
         <div class="body" id="intake"></div>
       </div>
+    </div>
+    <div class="card" data-stage="mvp" style="margin-top:14px">
+      <header><h2>Claims committee memoranda</h2><span class="hint">CHART Claim Memorandum · approved 2 Sep 2026</span></header>
+      <p class="lead">The committee memorandum for each matter, populated from the claim record. Status is the matter's place in the committee cycle; every memorandum still carries outstanding judgment fields. Select a row to open it.</p>
+      <div class="body tscroll"><table id="t-memo"></table></div>
     </div>
     <div class="card" data-stage="p1" style="margin-top:14px">
       <header><h2>Open matter age</h2><span class="hint">Objective 1.4 · months since report · 47 open</span></header>
@@ -803,7 +846,7 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
 
 <script>
 /* ============ build stamp — single source of truth (set by stamp.py) ============ */
-const BUILD={v:"1.5", date:"17 Nov 2026", time:"23:20", DATE:"17 NOV 2026"};
+const BUILD={v:"1.6", date:"9 Dec 2026", time:"08:10", DATE:"9 DEC 2026"};
 document.getElementById('asof').insertAdjacentHTML('beforeend',
   `Prototype updated ${BUILD.date}, ${BUILD.time}`);
 document.getElementById('buildbadge').textContent=`BUILD ${BUILD.v} \u00b7 ${BUILD.DATE}`;
@@ -2053,7 +2096,8 @@ function openFinding(id){
         <dt>Severity band</dt><dd>${esc(sevBandOf(f.sev))}</dd>
         <dt>Escalation signal</dt><dd>${f.sig?'<span class="chip sup">Present</span>':'<span style="color:var(--muted)">None</span>'}</dd>
       </dl>
-      <p class="note">Comparable historical matters and posture considerations are on the Claims support view.</p></div>` : ''}
+      <p class="note">Comparable historical matters and posture considerations are on the Claims support view.</p></div>
+    ${memoSection(f.id)}` : ''}
     ${ENV==='risk' ? `
     <div class="dsec"><h4>Notes <span style="text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400">· CHART annotation</span></h4>
       ${(NOTES[f.id]||[]).map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--line-soft)">
@@ -2736,8 +2780,330 @@ function saveLayout(){
   });
 }
 
+/* ---- 8b. the CHART Claim Memorandum -----------------------------------
+   The template CHART approved on 2 September 2026, rendered inside the matter.
+   Everything the platform can take from the claim record is filled in and
+   carries its source. Valuation and judgment remain with the claims
+   professional: the platform does not generate a settlement figure or a value
+   range on an open matter, and no clinical analysis of an open matter reaches
+   this environment. */
+const MEMO_VENUES=['Philadelphia County CCP','Allegheny County CCP','Montgomery County CCP',
+  'Delaware County CCP','Lackawanna County CCP','Dauphin County CCP','Erie County CCP','Bucks County CCP'];
+const MEMO_PFIRMS=['Rourke & Deane','Salzman Vitale','Hargrove Litigation Group','Benn & Marchetti',
+  'Okonkwo Trial Law','Pell Severin','Whitlock Agnew','Dressler Fine'];
+const MEMO_OCC=['Warehouse supervisor','Registered nurse','Self-employed contractor','School administrator',
+  'Retired','Long-haul driver','Retail manager','Dental hygienist'];
+const MEMO_MARITAL=['Married, two dependents','Single, no dependents','Married, three dependents',
+  'Divorced, one dependent','Widowed, no dependents','Married, one dependent'];
+/* where the MATTER sits in the committee cycle. The memorandum's own fill
+   state is separate, and is stated alongside it. */
+const MEMO_STATES=[['due','Review due'],['rev','Scheduled for committee'],['app','Reviewed']];
+const MEMO_CLAIMANTS=['Bhattacharya','Caldwell','Ruiz','Osei','Lindgren','Marcotte','Attah','Fenwick',
+  'Donoghue','Vargas','Sepulveda','Kirkbride','Amara','Lowery','Strand','Benavides','Hagerty','Olusanya',
+  'Prescott','Nakashima','Everly','Quintero','Dabrowski','Ferris','Mahoney','Ellsworth','Tavares','Nkemdirim',
+  'Rooney','Sandoval','Whitcombe','Adeniyi','Lazarus','Crowther','Pemberton','Ivey','Serrano','Blackwood',
+  'Okorie','Threlfall','Mendenhall','Aziz','Rutherford','Yglesias','Cranston','Deveraux','Sowande','Larkin'];
+
+(function(){
+  let sd=20260902; const r=()=>{sd=(sd*1103515245+12345)&0x7fffffff; return sd/0x7fffffff;};
+  const addM=(iso,n)=>{ const d=new Date(iso); d.setMonth(d.getMonth()+n); return ISO(d); };
+  OPEN.forEach((m,i)=>{
+    const seq=parseInt(String(m.id).replace(/\D/g,''),10)||i;
+    const person=(m.people||[])[0];
+    const claimant=MEMO_CLAIMANTS[(seq*3+5)%MEMO_CLAIMANTS.length];
+    const age=34+Math.floor(r()*48);
+    const st=MEMO_STATES[seq%3];
+    m.memo={
+      state:st[0], stateLabel:st[1],
+      caption:claimant+' v. Member Hospital '+m.member+' et al.',
+      lossDate:addM(m.reported,-(2+(seq%5))),
+      reportDate:m.reported,
+      namedInsured:'Member Hospital '+m.member,
+      inception:['2019-07-01','2020-07-01','2021-07-01','2018-07-01'][seq%4],
+      doh:(seq%3===0)?'Yes · @'+addM(m.reported,1):'No — below reporting threshold',
+      reins:(m.sev>=7)?'Yes · @'+addM(m.reported,2):'Not required at current reserve',
+      warranty:'n/a', excess:(m.sev>=8)?'Layer attaches at $1,000,000':'NONE',
+      coverage:[['Member Hospital '+m.member,'Professional liability · $1M / $3M',
+                 '$'+(85+seq%9*15)+',000','$'+(32+seq%7*9)+',000','PY '+(2024+seq%2)]],
+      codefs:(seq%4===0)?[['Regional Radiology Associates','Keystone Mutual','$500K / $1.5M','Hartwell Reed']]:[],
+      claimant, age, dob:(2026-age)+'-0'+(1+seq%9)+'-1'+(seq%9),
+      marital:MEMO_MARITAL[seq%MEMO_MARITAL.length],
+      occupation:MEMO_OCC[seq%MEMO_OCC.length],
+      pattorney:MEMO_PFIRMS[seq%MEMO_PFIRMS.length],
+      venue:MEMO_VENUES[(seq+2)%MEMO_VENUES.length],
+      dattorney:m.firm,
+      demand:(seq%3===0)?'$'+(1+seq%4)+',250,000 · served @'+addM(m.reported,4):'None served to date',
+      consentReq:'Yes — consent-to-settle policy',
+      consented:(seq%5===0)?'Yes · @'+addM(m.reported,6):'Not yet sought',
+      defcost:'$'+(28+seq%11*7)+','+String(100+seq%9*77).slice(0,3),
+      trial:(seq%3!==1)?addM(m.reported,(m.sev>=7?22:18)):'Not yet listed',
+      milestone:[['Mediation', 3],['Expert depositions', 2],['Plaintiff deposition', 1],['Case management conference',4]][seq%4],
+      lastReview:(seq%3===2)?addM(m.reported,Math.max(1,(m.ageM||6)-2)):'No prior committee review',
+      reserves:[['initial reserve', m.reported, '$'+(45+seq%6*10)+',000', 'Opened on report'],
+                ['', addM(m.reported, Math.max(1,Math.round((m.ageM||6)/2))),
+                 '$'+(85+seq%9*15)+',000', (m.sig?'Escalation signal — expert report received':'Records produced; exposure re-assessed')]],
+      person: person ? person.name+', '+person.cred+' · '+person.spec : null
+    };
+  });
+})();
+
+const MEMO_MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function memoDate(v){
+  if(!v || !/^\d{4}-\d{2}-\d{2}/.test(v)) return v;
+  const p=v.slice(0,10).split('-');
+  return (+p[2])+' '+MEMO_MN[+p[1]-1]+' '+p[0];
+}
+/* developments are dated from the last committee review, or from the report
+   date where the matter has not been before the committee */
+function memoDevelopments(m){
+  const o=m.memo;
+  const base=/^\d{4}-/.test(o.lastReview)?o.lastReview:o.reportDate;
+  const at=n=>{ const d=new Date(base); d.setDate(d.getDate()+n); return memoDate(ISO(d)); };
+  const rows=[[at(6),'Documents received and indexed','Claims system feed'],
+              [at(8),'Matter re-analyzed as the new documents arrived','Platform']];
+  rows.push(m.sig ? [at(15),'Escalation signal raised on the claim record','Platform']
+                  : [at(15),'Evidentiary grade reviewed and held at '+m.grade,'Platform']);
+  if((m.gaps||0)>0) rows.push([at(21),(m.gaps)+' information gap'+(m.gaps===1?' remains':'s remain')+
+    ' open against the expected-document schema','Platform']);
+  return rows;
+}
+const memoRow=(dt,dd,src,cls)=>'<div class="mrow"><dt>'+esc(dt)+'</dt><dd>'+dd+
+  (src?'<span class="msrc'+(cls?' '+cls:'')+'">'+esc(src)+'</span>':'')+'</dd></div>';
+const memoAwait=who=>'<span class="mawait">Awaiting '+esc(who)+'</span>';
+const memoBlocked=why=>'<span class="mblock">'+esc(why)+'</span>';
+
+function memoComparables(m){
+  const hits=COMPARABLES.filter(c=>c.dims.some(d=>d===m.cat||d===m.service)).slice(0,3);
+  return hits.length?hits:COMPARABLES.slice(0,2);
+}
+
+function openMemo(id){
+  const m=OPEN.find(x=>x.id===id); if(!m||!m.memo) return;
+  const o=m.memo, cmp=memoComparables(m);
+  const CS='claims system', MF='matter file', PL='platform';
+  const factors=[
+    ['Defendant: community sentiment, finger pointing among defendants, smoking gun',
+     o.codefs.length?'Co-defendant carried by another insurer — allocation unresolved':'No co-defendant allocation issue recorded'],
+    ['Venue: plaintiff friendly, nuclear verdict history', o.venue],
+    ['Plaintiff: sympathetic profile, credible family, life altering injury',
+     'Clinical severity '+m.sev+' of 9 · '+sevBandOf(m.sev)],
+    ['Damages: massive or open ended future care needs, inflated pricing',
+     'Open information gaps: '+(m.gaps||0)],
+    ["Plaintiff's counsel: well funded, nuclear verdict history, high profile", o.pattorney]
+  ];
+  const matrix=['past medical','future medical','past lost earnings','future lost earnings',
+                'non-economic','total','est trial cost','pre or post interest','TOTAL'];
+  drawer.classList.add('wide');
+  drawer.innerHTML=
+   '<div class="dhead"><div>'+
+     '<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Matter '+esc(m.id)+
+       ' &middot; Claims &amp; Litigation</div>'+
+     '<h3>CHART Claim Memorandum</h3></div>'+
+     '<button class="x" id="dclose" aria-label="Close">&times;</button></div>'+
+   '<div class="dsec" style="border-bottom:0"><div class="memo">'+
+     '<div class="memobar">'+
+       '<button class="rowbtn" id="memoback">&lsaquo; Back to the matter</button>'+
+       '<span class="mstat '+o.state+'">'+esc(o.stateLabel)+'</span>'+
+       '<span class="mstat">Platform populated &middot; judgment fields outstanding</span>'+
+       '<span class="memoconf">Confidential and privileged</span>'+
+       '<span style="margin-left:auto;display:flex;gap:8px">'+
+         '<button class="rowbtn">Export to Word</button>'+
+         '<button class="rowbtn">Send to committee</button></span>'+
+     '</div>'+
+
+     '<div class="msec"><h5><b>Header</b> claim and coverage</h5><div class="mgrid">'+
+       memoRow('caption', esc(o.caption), PL, 'plat')+
+       memoRow('file no', '<span class="mono">'+esc(m.id)+'</span>', CS)+
+       memoRow('loss date', esc(memoDate(o.lossDate)), CS)+
+       memoRow('report date', esc(memoDate(o.reportDate)), CS)+
+       memoRow('named insured', esc(o.namedInsured), CS)+
+       memoRow('chart inception date', esc(memoDate(o.inception)), CS)+
+       memoRow('reported to state doh/mcare', esc(o.doh.replace(/@(\S+)/,(x,d)=>memoDate(d))), CS)+
+       memoRow('reported to reinsurer', esc(o.reins.replace(/@(\S+)/,(x,d)=>memoDate(d))), CS)+
+       memoRow('warranty issue', esc(o.warranty), CS)+
+       memoRow('excess', esc(o.excess), CS)+
+     '</div>'+
+     '<div class="mrow" style="grid-template-columns:186px 1fr"><dt>coverage analysis</dt><dd>'+
+       (o.person?esc(o.person):'<span class="mawait">No individual defendant identified in the structured record</span>')+
+       '<span class="msrc plat">platform</span></dd></div>'+
+     '<table style="margin-top:9px"><thead><tr><th>chart-insured parties</th><th>coverage type/limit</th>'+
+       '<th>indemnity reserve</th><th>expense reserve</th><th>policy year</th></tr></thead><tbody>'+
+       o.coverage.map(c=>'<tr>'+c.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+
+     '</tbody></table>'+
+     '<table style="margin-top:9px"><thead><tr><th>non-chart co-defs</th><th>carrier</th><th>limits</th>'+
+       '<th>defense counsel</th></tr></thead><tbody>'+
+       (o.codefs.length?o.codefs.map(c=>'<tr>'+c.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')
+        :'<tr><td colspan="4" style="color:var(--muted)">None identified in the record</td></tr>')+
+     '</tbody></table></div>'+
+
+     '<div class="msec"><h5>1 &nbsp;<b>Claim snapshot</b></h5><div class="mgrid">'+
+       memoRow('claimant', esc(o.claimant), CS)+
+       memoRow('date of birth/age', esc(memoDate(o.dob))+' &middot; '+o.age, MF)+
+       memoRow('marital status/dependents', esc(o.marital), MF)+
+       memoRow('occupation/salary', esc(o.occupation)+' &middot; salary not in the record', MF)+
+       memoRow('plaintiff attorney', esc(o.pattorney), MF)+
+       memoRow('venue', esc(o.venue), CS)+
+       memoRow('defense attorney(s)', esc(o.dattorney), CS)+
+       memoRow('demand', esc(o.demand.replace(/@(\S+)/,(x,d)=>memoDate(d))), MF)+
+       memoRow('current settlement authority', memoAwait('claims professional'), null)+
+       memoRow('current expected value', memoBlocked('Not generated by the platform'), null)+
+       memoRow('insured consent to settle required', esc(o.consentReq), CS)+
+       memoRow('insured(s) have consented', esc(o.consented.replace(/@(\S+)/,(x,d)=>memoDate(d))), CS)+
+       memoRow('defense cost incurred to date', esc(o.defcost), CS)+
+       memoRow('trial date', esc(memoDate(o.trial)), CS)+
+       memoRow('next key milestone', esc(o.milestone[0])+' &middot; in '+o.milestone[1]+' month'+(o.milestone[1]===1?'':'s'), CS)+
+       memoRow('last committee review date', esc(memoDate(o.lastReview)), CS)+
+     '</div></div>'+
+
+     '<div class="msec"><h5>2 &nbsp;<b>Case synopsis</b> one to two sentences</h5>'+
+       '<p style="margin:0;color:var(--ink-2)">'+esc(o.claimant)+', '+o.age+', alleges '+
+       esc(String(m.cat).toLowerCase())+' arising from care in '+esc(String(m.service).toLowerCase())+
+       ' at '+esc(o.namedInsured)+'. The matter has been open '+esc(m.age)+
+       ' and carries '+(m.gaps||0)+' open information gap'+((m.gaps||0)===1?'':'s')+'.'+
+       '<span class="msrc plat">platform draft</span></p>'+
+       '<p class="memonote">Drafted from the claim record and the documents in the matter file. '+
+       'It is a draft for the claims professional to adopt or replace, and carries no clinical analysis.</p></div>'+
+
+     '<div class="msec"><h5>3 &nbsp;<b>Purpose of review</b> why the claim is before the committee</h5>'+
+       '<p style="margin:0">'+memoAwait('claims professional')+'</p></div>'+
+
+     '<div class="msec"><h5>4 &nbsp;<b>Significant developments since last review</b></h5>'+
+       '<table><thead><tr><th>Date</th><th>Development</th><th>Source</th></tr></thead><tbody>'+
+       memoDevelopments(m)
+       .map(d=>'<tr><td style="white-space:nowrap">'+esc(d[0])+'</td><td>'+esc(d[1])+'</td>'+
+         '<td style="color:var(--muted)">'+esc(d[2])+'</td></tr>').join('')+
+       '</tbody></table>'+
+       '<p class="memonote">Compiled from what changed in the matter since '+
+       (/^\d{4}-/.test(o.lastReview)?'the review of '+esc(memoDate(o.lastReview)):'the matter was reported')+
+       '. Clinical analysis of this open matter is held in the Risk Management and Patient Safety '+
+       'environment and does not appear here (parameter P.4).</p></div>'+
+
+     '<div class="msec"><h5>5 &nbsp;<b>Reserve history</b></h5>'+
+       '<table><thead><tr><th>Date</th><th>Reserve</th><th>Reason for change</th></tr></thead><tbody>'+
+       o.reserves.map(x=>'<tr><td style="white-space:nowrap">'+esc(memoDate(x[1]))+'</td><td>'+esc(x[2])+'</td>'+
+         '<td>'+esc(x[0]?x[0]:x[3])+(x[0]?'':'')+'</td></tr>').join('')+
+       '</tbody></table><p class="memonote">Read from the claims system, which remains the system of record '+
+       '(parameter P.1). The platform writes nothing back to it.</p></div>'+
+
+     '<div class="msec"><h5>6 &nbsp;<b>Current evaluation</b></h5><div class="mgrid one">'+
+       memoRow('liability / defensibility', memoAwait('claims professional')+
+         ' <span style="color:var(--muted);font-size:11px">&middot; strong, weak or moderate</span>', null)+
+       memoRow('damages', memoAwait('claims professional')+
+         ' <span style="color:var(--muted);font-size:11px">&middot; low, moderate or severe</span>', null)+
+     '</div>'+
+     '<h5 style="margin:12px 0 6px">Matrix &middot; best estimates assuming liability is found</h5>'+
+     '<table><thead><tr><th>Type</th><th>Best case</th><th>Comments</th><th>Worst case</th><th>Comments</th></tr></thead><tbody>'+
+       matrix.map(t=>'<tr><td>'+esc(t)+'</td><td colspan="4" style="color:var(--muted)">'+
+         (t==='TOTAL'?'Totals follow the rows above':'Entered by the claims professional')+'</td></tr>').join('')+
+     '</tbody></table>'+
+     '<p class="memonote">The platform does not produce a settlement figure or a value range on an open matter. '+
+     'The matrix is the claims professional\'s, and the platform supplies the record it is formed on.</p>'+
+
+     '<h5 style="margin:12px 0 6px">Key drivers of exposure</h5>'+
+     '<ul style="margin:0;padding-left:18px;color:var(--ink-2)">'+
+       (m.liab||[]).slice(0,4).map(x=>'<li>'+esc(x)+'</li>').join('')+
+       '<li style="color:var(--muted)">'+memoAwait('claims professional')+'</li></ul>'+
+     '<p class="memonote">Liability factors carried on the claim record, offered as candidates. '+
+     'Three to five bullets are the professional\'s to settle.</p>'+
+
+     '<h5 style="margin:12px 0 6px">Risk evaluation factors</h5>'+
+     '<table><thead><tr><th style="width:46%">Factor</th><th>Low / med / high</th><th>What the record shows</th></tr></thead><tbody>'+
+       factors.map(f=>'<tr><td>'+esc(f[0])+'</td><td style="white-space:nowrap">'+memoAwait('professional')+
+         '</td><td style="color:var(--ink-2)">'+esc(f[1])+'</td></tr>').join('')+
+     '</tbody></table>'+
+
+     '<h5 style="margin:12px 0 6px">Comparable verdicts and settlements</h5>'+
+     '<table><thead><tr><th>Matter</th><th>Year</th><th>Outcome</th><th>Comparable on</th></tr></thead><tbody>'+
+       cmp.map(c=>'<tr><td class="mono">'+esc(c.id)+'</td><td>'+esc(c.yr)+'</td><td>'+esc(c.out)+'</td>'+
+         '<td style="color:var(--ink-2)">'+esc(c.dims.join(' · '))+'</td></tr>').join('')+
+     '</tbody></table>'+
+     '<p class="memonote">Drawn from CHART\'s own closed matters. What makes two matters genuinely comparable '+
+     'is CHART\'s judgment to define, and the basis is shown on every row.</p>'+
+     '<div class="mgrid one" style="margin-top:10px">'+
+       memoRow('estimated settlement range', memoBlocked('Not generated by the platform'), null)+
+       memoRow('probability of trial', memoBlocked('Not generated by the platform'), null)+
+     '</div></div>'+
+
+     '<div class="msec"><h5>7 &nbsp;<b>Recommendation</b></h5><div class="mgrid one">'+
+       memoRow('reserve', memoAwait('claims professional'), null)+
+       memoRow('authority', memoAwait('claims professional'), null)+
+       memoRow('reason / litigation strategy', memoAwait('claims professional'), null)+
+       memoRow('trigger for additional review', memoAwait('claims professional'), null)+
+     '</div></div>'+
+
+     '<div class="msec"><h5>8 &nbsp;<b>Committee action requested</b></h5>'+
+       ['no action required (informational only)','approve reserve increase / decrease',
+        'approve settlement authority','discuss litigation strategy','other']
+       .map(x=>'<div class="mact"><span class="mbox"></span>'+esc(x)+'</div>').join('')+
+       '<div class="mgrid" style="margin-top:10px">'+
+         memoRow('submitted by', memoAwait('claims professional'), null)+
+         memoRow('date', memoAwait('submission'), null)+
+       '</div></div>'+
+
+     '<p class="memonote" style="margin-top:14px">CHART Claim Memorandum, the template approved 2 September 2026. '+
+     'Fields marked <span class="msrc">claims system</span> or <span class="msrc">matter file</span> are read from '+
+     'the record; fields marked <span class="msrc plat">platform</span> are composed from it. Valuation and '+
+     'recommendation remain with the claims professional. Prototype on illustrative data.</p>'+
+   '</div></div>';
+  drawer.hidden=false; scrim.hidden=false;
+  requestAnimationFrame(()=>{drawer.classList.add('on');scrim.classList.add('on');});
+  $('#dclose').focus();
+  $('#dclose').addEventListener('click',()=>{ drawer.classList.remove('wide'); closeDrawer(); });
+  $('#memoback').addEventListener('click',()=>{ drawer.classList.remove('wide'); openFinding(m.id); });
+}
+
+/* the memorandum section inside the claims matter view */
+function memoSection(id){
+  const m=OPEN.find(x=>x.id===id); if(!m||!m.memo) return '';
+  const o=m.memo;
+  return '<div class="dsec"><h4>CHART Claim Memorandum'+
+    '<span style="text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400">'+
+    ' &middot; committee template, approved 2 Sep 2026</span></h4>'+
+    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">'+
+      '<span class="mstat '+o.state+'">'+esc(o.stateLabel)+'</span>'+
+      '<span class="mstat">Platform populated &middot; judgment fields outstanding</span>'+
+      '<span style="font-size:11.5px;color:var(--muted)">Last committee review: '+esc(memoDate(o.lastReview))+
+      ' &middot; next milestone '+esc(o.milestone[0])+'</span></div>'+
+    '<dl class="kv">'+
+      '<dt>Caption</dt><dd>'+esc(o.caption)+'</dd>'+
+      '<dt>Venue</dt><dd>'+esc(o.venue)+'</dd>'+
+      '<dt>Defense counsel</dt><dd>'+esc(o.dattorney)+'</dd>'+
+      '<dt>Demand</dt><dd>'+esc(o.demand)+'</dd>'+
+    '</dl>'+
+    '<div style="margin-top:9px"><button class="rowbtn" data-memo="'+esc(m.id)+'">Open the claim memorandum</button></div>'+
+    '<p class="note">The memorandum is populated from the claim record and the matter file. Valuation, '+
+    'defensibility and the recommendation stay with the claims professional, and no clinical analysis of this '+
+    'open matter appears in it.</p></div>';
+}
+
+/* the committee queue on the claims overview */
+function memoTable(){
+  const t=$('#t-memo'); if(!t) return;
+  const rows=SO().slice().sort((a,b)=>
+    (['due','rev','app'].indexOf(a.memo.state))-(['due','rev','app'].indexOf(b.memo.state)));
+  t.innerHTML='<thead><tr><th>Matter</th><th>Caption</th><th>Venue</th><th>Next milestone</th>'+
+    '<th>Last review</th><th>Committee status</th></tr></thead><tbody>'+
+    rows.map(m=>'<tr class="clickable" data-memo="'+esc(m.id)+'" tabindex="0">'+
+      '<td class="mono">'+esc(m.id)+'</td>'+
+      '<td>'+esc(m.memo.caption)+'</td>'+
+      '<td style="color:var(--ink-2)">'+esc(m.memo.venue)+'</td>'+
+      '<td style="color:var(--ink-2)">'+esc(m.memo.milestone[0])+'</td>'+
+      '<td style="color:var(--ink-2);white-space:nowrap">'+esc(memoDate(m.memo.lastReview))+'</td>'+
+      '<td><span class="mstat '+m.memo.state+'">'+esc(m.memo.stateLabel)+'</span></td></tr>').join('')+
+    '</tbody>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-memo]'); if(!b) return;
+  e.preventDefault(); e.stopPropagation(); openMemo(b.dataset.memo);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const b=e.target.closest&&e.target.closest('tr[data-memo]'); if(!b) return;
+  openMemo(b.dataset.memo);
+});
+
 /* ---- 9. wire the controls ---- */
-function refresh(){ scopeBanner(); kpiStrip(); renderAll(); applyStage(); }
+function refresh(){ scopeBanner(); kpiStrip(); renderAll(); memoTable(); applyStage(); }
 
 $('#scope').addEventListener('change',e=>{ SCOPE=e.target.value; CORPUS=null; refresh(); });
 $('#provsel').addEventListener('change',e=>{ PROV=e.target.value; refresh(); });

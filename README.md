@@ -1,56 +1,129 @@
-# CHART Risk Intelligence — Dashboard Prototype
+# CHART Risk Intelligence: Dashboard Prototype
 
-A working design prototype of the risk-intelligence dashboard for the CHART Claim
+A working design prototype of the risk-intelligence platform for the CHART Claim
 Analysis Capability, built by MAPS Technologies.
 
 > **All data in this prototype is synthetic.** No CHART claim information has been
-> processed. Every matter number, finding, member hospital and figure is invented
-> for design review.
+> processed. Every matter number, finding, member hospital, provider name and
+> figure is invented for design review.
 
 ---
 
 ## What this is
 
-A single self-contained HTML page. No build step, no dependencies, no server —
-open `index.html` in any browser and it runs.
+A single self-contained HTML page. No build step, no dependencies, no server.
+Open `index.html` in any browser and it runs.
 
-It exists to settle one question ahead of the Statement of Work: **what should the
-platform actually show?** Each panel is labelled with the CHART SOW objective it
-serves, so coverage can be checked against CHART's own document rather than
-argued about.
+It exists to settle one question ahead of the engagement: **what should the
+platform actually show?** Each panel is labelled with the CHART objective or
+parameter it serves, so coverage can be checked against CHART's own document
+rather than argued about. The companion document is *MVP – Proposed Scope: CHART
+Risk Intelligence*, and every view named there corresponds to a panel here.
+
+## The two environments
+
+CHART's note of 5 November defines risk management and claims evaluation as two
+distinct phases, in two separate environments. The prototype implements that, and
+the switch at the top of the page moves between them.
+
+| Environment | Holds |
+|---|---|
+| Risk Management & Patient Safety | Clinical risk signals, clinical review, patient-safety analysis, mitigation |
+| Claims & Litigation | The individual claim: liability, causation, valuation, claims strategy, the committee memorandum and the committee docket |
+
+The separation is enforced rather than displayed. A clinical finding on an **open**
+matter is not hidden from the claims environment; it is absent from it: from the
+matter view, from the search index, from the document register, from the committee
+memorandum and from the committee pack. Moving between environments is recorded on
+a crossing record.
+
+This is the one rule worth testing if you are evaluating the prototype. Open any
+matter in Claims & Litigation and you get the claim, its coding and its documents,
+with the clinical analysis replaced by a notice saying where it is held. Search for
+a phrase from that analysis and the claims environment will not find it. Switch to
+Risk Management & Patient Safety and both come back.
 
 ## Views
 
-| Tab | Covers |
-|---|---|
-| Overview | Daily working view — what changed overnight, the disposition queue, the priority matters |
-| Clinical risk | Findings by category, standard-of-care issues, contributing factors, responsible service, severity |
-| Developing claims | Open matters under analysis, information gaps, document intake |
-| Claims support | Phase 1A — liability factors, severity factors, posture considerations, comparable matters |
-| Mitigation & trends | Trend over time, where to focus, whether mitigation is working, effect on the existing review |
-| Members | Normalized per-member rates and Refocus activity |
-| Reports | The proposed report catalogue, alert routing, distribution |
+| Tab | Environment | Covers |
+|---|---|---|
+| Overview | Risk | Daily working view: what changed overnight, the clinical review queue, the priority matters |
+| Clinical risk | Risk | Findings by category, standard-of-care issues, contributing factors, responsible service, severity |
+| Mitigation & trends | Risk | Trend over time, where to focus, whether mitigation is working |
+| Members | Risk | Normalized per-member rates and activity |
+| Developing claims | Claims | Open matters under analysis, information gaps, document intake, committee memoranda |
+| Claims support | Claims | Liability factors, severity factors, posture considerations, comparable matters |
+| Claims committee | Claims | The docket for the next meeting, each matter's memorandum and the state of its supporting documents |
+| Reports | Both | The proposed report catalogue, alert routing, distribution |
+| Scope & method | Both | Separation of the environments, protections, crossing record, scope boundaries, acceptance, model governance |
 
-## Two things worth clicking
+## Worth clicking
 
-**Any table row** opens the finding detail: the quoted record, the citation to
-document and page, a chronology with the entries the finding rests on marked, and
-the disposition controls required by SOW parameter P.4.
+**Any table row** opens the matter: the quoted record, the citation to document and
+page, a chronology with the entries the finding rests on marked, the document and
+correspondence register, and the disposition control.
 
-**The Show control** at the top switches between full capability, Phase 1, and
-first release — 28 views down to 8. Sequencing is visible rather than asserted.
+**The CHART Claim Memorandum**, in the Claims & Litigation environment, on CHART's
+own committee template approved 2 September 2026. Open it from any matter, from the
+committee list on the claims overview, or from the committee docket. Every populated
+field names its source, whether the claims system, the matter file, or composed by
+the platform, and the valuation fields state that the platform does not generate
+them rather than sitting empty.
 
-## Design decisions carried from the SOW work
+**The claims committee dashboard**, which is where the memorandum and its supporting
+documents meet. The docket carries the matters scheduled for the next meeting; each
+one opens its memorandum, and the committee pack opens from inside that. The pack is
+a defined set of eight documents per matter, from the case assessment report through
+to the claim notes, each shown as received with a date or outstanding with the
+reason. A pack is complete only when every slot is filled, so a gap is visible before
+the meeting rather than during it. This is what a separate set of committee materials
+in a document store would otherwise be doing.
+
+**Search**, in two modes. A quick record lookup reads identifiers: matter numbers
+with or without punctuation (`CH-2411`, `CH2411` and `2411` all find the one
+matter), document IDs, member hospitals and the people named in each matter. A
+global query reads the whole record and resolves a person by name, credential,
+role or specialty. A record lookup that finds no identifier widens to the global
+pass rather than returning nothing, and says so.
+
+**The date range**, a calendar where you designate a start and an end date, with
+all matters and policy year to date as standing options. Any range can be saved as
+your own default.
+
+**The member hospital filter.** Selecting one member recomputes every figure on the
+page. Comparisons stay against the full CHART book, so the basis of comparison
+does not shift.
+
+**The provisioning control**, which switches between both roles, risk management
+only, claims only, outside counsel limited to assigned matters, and the claims
+review committee. Each shows a different book.
+
+**Customize this page**, which reorders or hides cards per user and per role.
+
+**The Show control**, which switches between full capability, Phase 1 and MVP:
+47 panels down to 20. Sequencing is visible rather than asserted.
+
+## Design decisions carried from the scope work
 
 - Findings carry an **evidentiary grade** (supported / recorded / proposed). A cause
   is asserted only at the supported threshold.
-- Every assertion traces back to its source document and page (objective 1A.7).
-- Open-claim findings are marked **protected** and must reach a disposition —
-  submit to PSO, retain as work product, or discard (parameter P.4).
+- Every assertion traces back to its source document and page (objective 1A.7). A
+  finding that cannot be cited to a passage in the record is not displayed at all.
+- Open-matter clinical findings are **protected on creation** and inert until a
+  named reviewer dispositions them (parameter P.4). **The disposition states are
+  not settled.** The prototype was built on the assumption that a reviewer submits
+  a finding to the PSO; CHART corrected that on 13 November. There is no
+  submission step, because the deliberations take place under the auspices of the
+  PSO. The control is held as built rather than rewritten to a workflow CHART has
+  not yet defined.
 - A **reviewed and not flagged** panel shows the boundary of the system's attention
   (parameter P.5).
-- No system-generated claim value on an open matter; severity-associated factors
-  and comparables only (objective 1A.2).
+- **No system-generated claim value** on an open matter. Severity-associated factors
+  and comparables only (objective 1A.2). The committee memorandum, which is the one
+  document that asks for a valuation, states that the platform does not produce it.
+- **Identification of involvement is not evaluation.** The provider page retrieves
+  what the record contains and makes no credentialing or peer-review determination,
+  and no scoring or ranking of any individual (parameters P.3 and P.5).
 - Clinical coding follows the CRICO CBS convention: responsible service, major
   allegation, clinical severity, contributing factors.
 - Financial metrics follow standard medical professional liability practice:
@@ -62,7 +135,6 @@ first release — 28 views down to 8. Sequencing is visible rather than asserted
 | File | Purpose |
 |---|---|
 | `index.html` | The prototype. This is what GitHub Pages serves. |
-| `prototype-compact.html` | A trimmed 41 KB build, small enough to paste into a chat tool. |
 
 ## Publishing with GitHub Pages
 
@@ -78,6 +150,17 @@ find the repo. The page carries a `noindex` tag, but the repository itself is st
 public. For a CHART-branded prototype, consider GitHub Pro (private repos can serve
 Pages) or a host that supports password protection.
 
+**After you publish:** browsers cache the old page aggressively. If the build badge
+at the top of the page still shows the previous version, hard-refresh
+(Ctrl+Shift+R, or Cmd+Shift+R on a Mac) before concluding the upload failed.
+
 ## Status
 
-Prototype build 0.2 — for discussion, not a commitment to scope, schedule or cost.
+Prototype build 1.8, 10 December 2026. For discussion, not a commitment to scope,
+schedule or cost. The build and date shown in the page header are the version of
+record.
+
+Build 1.8 closed a defect in which clinical analysis of open matters could reach the
+Claims & Litigation environment on some matters, through the matter view and through
+the search result headline. Both routes are closed and the separation is verified
+across every matter in the prototype, in both search modes.

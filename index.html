@@ -671,21 +671,23 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       <p class="lead">Select a band to list the matters in it.</p>
       <div class="body chart capped" id="c-age"></div>
     </div>
-  </section>
-
     <div class="card" data-stage="p1" style="margin-top:14px">
       <header><h2>Email attachments from the claims system</h2><span class="hint">Objective 1.1 &amp; 1.4 &middot; CHART annotation</span></header>
       <p class="lead">Documents attached to correspondence in the claims system are carried across with the matter, converted, and summarized here &mdash; so an attachment buried in an email thread is not a document the analysis never saw.</p>
       <div class="body tscroll"><table id="t-attach"></table></div>
       <p class="note" style="padding:0 15px 14px">Read-only, one way. Nothing is written back to the claims system (parameter P.1). Whether each attachment carries a key tying it to its matter is an open technical question with the claims-system vendor.</p>
     </div>
-
     <div class="card" data-stage="p1" style="margin-top:14px">
       <header><h2>Clinicians and APPs identified in the record</h2><span class="hint">Objective 1A.1 &middot; CHART annotation</span></header>
       <p class="lead">Everyone the record shows as involved in the care at issue, whether or not they are named in the claim &mdash; including advanced practice providers and contracted staff whose coverage status may differ from the member&rsquo;s.</p>
       <div class="body tscroll"><table id="t-providers"></table></div>
       <p class="note" style="padding:0 15px 14px">Identification of involvement only. The platform does not score, rank or evaluate individual practitioners, and makes no credentialing or peer-review determination (parameters P.3 and P.5). Coverage status is a CHART determination; the platform surfaces that the question exists.</p>
     </div>
+  </section>
+
+    
+
+    
 
   <!-- ================= CLAIMS SUPPORT ================= -->
   <section id="claims" hidden>
@@ -726,8 +728,6 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       <p class="lead">Ranked by why they are comparable, not by surface similarity. Each dimension that matched is named. CHART confirmed on 27 September that clinical findings on <b>closed</b> matters may be used here — so the clinical dimension is shown alongside the claim dimensions.</p>
       <div class="body tscroll"><table id="t-comp"></table></div>
     </div>
-  </section>
-
     <div class="card" data-stage="p1a" style="margin-top:14px">
       <header><h2>External benchmark &mdash; malpractice claims database</h2><span class="hint">Summary objective S.3 &middot; CHART annotation</span></header>
       <p class="lead">CHART&rsquo;s own experience set against external malpractice claims data, so a pattern that looks alarming in isolation can be read against what the wider book does.</p>
@@ -736,6 +736,9 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
         <div class="tscroll"><table id="t-extsrc"></table></div></div>
       <p class="note" style="padding:0 15px 14px">Which external corpora are acquired, and on what licence, is an open item &mdash; CHART and MAPS to coordinate (annotation on S.3). External data informs comparison only; it does not generate a value figure for an open matter (objective 1A.2).</p>
     </div>
+  </section>
+
+    
 
   <!-- ================= MITIGATION & TRENDS ================= -->
   <section id="committee" hidden>
@@ -812,14 +815,15 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       <header><h2>Member detail</h2><span class="hint">Objectives 1.5 &amp; 1.6</span></header>
       <div class="body tscroll"><table id="t-members"></table></div>
     </div>
-  </section>
-
     <div class="card" data-stage="p1" style="margin-top:14px">
       <header><h2>Claims activity against exposure</h2><span class="hint">Objective 1.5 &amp; 1.9 &middot; CHART annotation</span></header>
       <p class="lead">Findings per matter answer how the analysis is performing. Claims per unit of exposure &mdash; per delivery, per ED visit, per patient day &mdash; is how an underwriter reads the book. Exposure volumes are refreshed annually.</p>
       <div class="body tscroll"><table id="t-exposure"></table></div>
       <p class="note" style="padding:0 15px 14px">Projection is the current-year rate extended on year-to-date exposure and reported claims. It is an arithmetic projection, not an actuarial estimate, and carries no implication for premium, reserves or dividend.</p>
     </div>
+  </section>
+
+    
 
   <!-- ================= REPORTS ================= -->
   <section id="reports" hidden>
@@ -904,7 +908,7 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
 
 <script>
 /* ============ build stamp — single source of truth (set by stamp.py) ============ */
-const BUILD={v:"1.8", date:"10 Dec 2026", time:"16:20", DATE:"10 DEC 2026"};
+const BUILD={v:"1.9", date:"18 Dec 2026", time:"09:40", DATE:"18 DEC 2026"};
 document.getElementById('asof').insertAdjacentHTML('beforeend',
   `Prototype updated ${BUILD.date}, ${BUILD.time}`);
 document.getElementById('buildbadge').textContent=`BUILD ${BUILD.v} \u00b7 ${BUILD.DATE}`;

@@ -32,6 +32,7 @@
   --stg-p1-bg:#eef4fc; --stg-p1-ink:#2f5e9e; --stg-p1-line:#c3d6ee;
   --stg-p1a-bg:#fdf6ea; --stg-p1a-ink:#8f6221; --stg-p1a-line:#ebd3a9;
   --stg-road-ink:#7a8590; --stg-road-line:#cfd7de;
+  --stg-req-bg:#f3f5f7; --stg-req-ink:#67707b; --stg-req-line:#c6cdd5;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -48,6 +49,7 @@
     --stg-p1-bg:#16263c; --stg-p1-ink:#8fb6ea; --stg-p1-line:#27405f;
     --stg-p1a-bg:#2e2416; --stg-p1a-ink:#e0ab6a; --stg-p1a-line:#4a3a22;
     --stg-road-ink:#7f8c99; --stg-road-line:#2b3640;
+    --stg-req-bg:#161d24; --stg-req-ink:#8792a0; --stg-req-line:#2c3741;
   }
 }
 :root[data-theme="dark"]{
@@ -156,6 +158,28 @@ nav.tabs button.empty::after{content:"";display:inline-block;width:4px;height:4p
 .stg.p1{color:var(--stg-p1-ink); border-color:var(--stg-p1-line); background:var(--stg-p1-bg)}
 .stg.p1a{color:var(--stg-p1a-ink); border-color:var(--stg-p1a-line); background:var(--stg-p1a-bg)}
 .stg.road{color:var(--stg-road-ink); border-color:var(--stg-road-line); background:transparent; border-style:dashed}
+.stg.req{color:var(--stg-req-ink); border-color:var(--stg-req-line); background:var(--stg-req-bg); border-style:dashed}
+/* requested-capability working views (section 6.6 of the Proposed Scope) */
+.reqbar{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:11px}
+.reqin{flex:1 1 280px; min-width:0; font:inherit; font-size:12.5px; padding:8px 11px;
+  border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--ink)}
+.reqin:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+.reqsel{font:inherit; font-size:12.5px; padding:7px 9px; border:1px solid var(--line);
+  border-radius:8px; background:var(--surface-2); color:var(--ink)}
+.reqlab{font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.sugg{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 11px}
+.sugg button{appearance:none; font:inherit; font-size:11.5px; padding:4px 10px; border-radius:999px;
+  border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); cursor:pointer}
+.sugg button:hover{border-color:var(--accent-line); color:var(--accent)}
+.ans{border-left:2px solid var(--accent-line); padding:1px 0 1px 12px; font-size:12.5px; color:var(--ink-2)}
+.ans b{color:var(--ink)}
+.ans ul{margin:7px 0 0; padding-left:17px}
+.ans li{margin:3px 0}
+.ans .read{display:block; margin-top:9px; font-size:11.5px; color:var(--muted)}
+.guard{display:flex; gap:9px; align-items:flex-start; border:1px dashed var(--stg-req-line);
+  border-radius:var(--r); padding:10px 12px; font-size:11.5px; color:var(--muted); margin-top:13px}
+.guard b{color:var(--ink-2)}
+.guard .pin{flex:0 0 auto; font-weight:600; color:var(--stg-req-ink)}
 /* the release filter carries the same colour as the stage it selects */
 .seg button[data-f="mvp"][aria-pressed="true"]{background:var(--stg-mvp-bg); color:var(--stg-mvp-ink)}
 .seg button[data-f="p1"][aria-pressed="true"]{background:var(--stg-p1-bg); color:var(--stg-p1-ink); box-shadow:inset 0 0 0 1px var(--stg-p1-line)}
@@ -640,6 +664,17 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
         <div class="body tscroll"><table id="t-neg"></table></div>
       </div>
     </div>
+    <div class="card" data-stage="req" style="margin-top:14px">
+      <header><h2>A category resolved by specialty, provider type and department</h2>
+        <span class="hint">Requested 13 November by John &middot; decision 24</span></header>
+      <p class="lead">The platform carries responsible service and contributing factor as separate views and
+        crosses neither with provider type or department. This resolves one clinical category by all three.</p>
+      <div class="body">
+        <div class="reqbar" id="crossbar"></div>
+        <div class="chart" id="c-cross"></div>
+        <p class="note" id="crossnote" style="margin-top:10px"></p>
+      </div>
+<p class="note" style="padding:0 15px 14px">Requested at the demonstration of 13 November 2026 and recorded in section 6.6 of the Proposed Scope. Not in the first release, not scheduled. This is decision 24 for CHART.</p>    </div>
   </section>
 
   <!-- ================= DEVELOPING ================= -->
@@ -736,6 +771,19 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
         <div class="tscroll"><table id="t-extsrc"></table></div></div>
       <p class="note" style="padding:0 15px 14px">Which external corpora are acquired, and on what licence, is an open item &mdash; CHART and MAPS to coordinate (annotation on S.3). External data informs comparison only; it does not generate a value figure for an open matter (objective 1A.2).</p>
     </div>
+    <div class="card" data-stage="req" style="margin-top:14px">
+      <header><h2>A prompt inside a matter</h2>
+        <span class="hint">Proposed by MAPS, endorsed by Donna &middot; decision 23</span></header>
+      <p class="lead">Within a matter, a prompt to summarise it, set out what the record associates with it,
+        list its information gaps, or compare it against the nearest comparable matter. It obeys the
+        environment it is opened in: here it answers from claim information only, because the clinical
+        finding is not held in this store.</p>
+      <div class="body">
+        <button class="act" id="b6open" style="min-width:0;padding:8px 16px">Open a matter and ask</button>
+        <p class="note" style="margin-top:10px">The prompt sits at the foot of the matter, below the coding.
+          It answers four kinds of question and refuses the rest rather than guessing.</p>
+      </div>
+<div class="guard" style="margin:0 15px 14px"><span class="pin">P.5</span><div><b>The platform supports professional judgment and makes no determination of its own.</b> What is shown is a reading of claim information and documents CHART already holds. It is not a conclusion about liability, causation, value or any provider, and it does not rank members. Guardrails for capability of this kind are not settled: that is decision 23.</div></div><p class="note" style="padding:0 15px 14px">Requested at the demonstration of 13 November 2026 and recorded in section 6.6 of the Proposed Scope. Not in the first release, not scheduled. This is decision 23 for CHART.</p>    </div>
   </section>
 
     
@@ -821,6 +869,16 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       <div class="body tscroll"><table id="t-exposure"></table></div>
       <p class="note" style="padding:0 15px 14px">Projection is the current-year rate extended on year-to-date exposure and reported claims. It is an arithmetic projection, not an actuarial estimate, and carries no implication for premium, reserves or dividend.</p>
     </div>
+    <div class="card" data-stage="req" style="margin-top:14px">
+      <header><h2>Seen at one member, and the members doing the same work</h2>
+        <span class="hint">Requested 13 November by John &middot; decision 23</span></header>
+      <p class="lead">An issue seen once at one member has the potential to occur at others performing the
+        same work. This surfaces every pattern confined to a single member, whether it has arisen there once
+        or several times, and names the members employing providers in that specialty. It is broader than the
+        recurring-patterns view, which reports only what has already appeared at more than one.</p>
+      <div class="body tscroll"><table id="t-prio"></table></div>
+      <p class="note" id="prionote" style="padding:0 15px 10px"></p>
+<div class="guard" style="margin:0 15px 14px"><span class="pin">P.5</span><div><b>The platform supports professional judgment and makes no determination of its own.</b> What is shown is a reading of claim information and documents CHART already holds. It is not a conclusion about liability, causation, value or any provider, and it does not rank members. Guardrails for capability of this kind are not settled: that is decision 23.</div></div><p class="note" style="padding:0 15px 14px">Requested at the demonstration of 13 November 2026 and recorded in section 6.6 of the Proposed Scope. Not in the first release, not scheduled. This is decision 23 for CHART.</p>    </div>
   </section>
 
     
@@ -843,6 +901,27 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
         <div class="body" id="dist"></div>
       </div>
     </div>
+    <div class="card" data-stage="req" style="margin-top:14px">
+      <header><h2>A report asked for in plain words</h2>
+        <span class="hint">Requested 13 November by Donna &middot; decision 23</span></header>
+      <p class="lead">A request in plain words, answered from the platform. It depends on discipline and
+        specialty being tagged at ingest, with a reconciliation pass where the claims system does not carry
+        them. The reader resolves provider type, specialty, clinical category, department, severity and
+        member, and tells you what it did not use.</p>
+      <div class="body">
+        <div class="sugg" id="nlsugg">
+          <button type="button" data-q="All claims involving nurse practitioners">All claims involving nurse practitioners</button>
+          <button type="button" data-q="Diagnosis matters in the emergency department">Diagnosis matters in the emergency department</button>
+          <button type="button" data-q="Permanent injury in obstetrics">Permanent injury in obstetrics</button>
+          <button type="button" data-q="Mid-level involvement at member C">Mid-level involvement at member C</button>
+        </div>
+        <div class="reqbar">
+          <input class="reqin" id="nlin" type="text" placeholder="For example: all claims involving nurse practitioners" aria-label="Ask for a report in plain words">
+          <button class="act" id="nlgo" style="flex:0 0 auto;min-width:0;padding:8px 16px">Run</button>
+        </div>
+        <div id="nlout"><p class="note" style="margin:0">Ask in plain words, or pick one of the examples above.</p></div>
+      </div>
+<div class="guard" style="margin:0 15px 14px"><span class="pin">P.5</span><div><b>The platform supports professional judgment and makes no determination of its own.</b> What is shown is a reading of claim information and documents CHART already holds. It is not a conclusion about liability, causation, value or any provider, and it does not rank members. Guardrails for capability of this kind are not settled: that is decision 23.</div></div><p class="note" style="padding:0 15px 14px">Requested at the demonstration of 13 November 2026 and recorded in section 6.6 of the Proposed Scope. Not in the first release, not scheduled. This is decision 23 for CHART.</p>    </div>
   </section>
 
 
@@ -908,7 +987,7 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
 
 <script>
 /* ============ build stamp — single source of truth (set by stamp.py) ============ */
-const BUILD={v:"1.10", date:"20 Dec 2026", time:"10:15", DATE:"20 DEC 2026"};
+const BUILD={v:"1.11", date:"20 Dec 2026", time:"22:40", DATE:"20 DEC 2026"};
 document.getElementById('asof').insertAdjacentHTML('beforeend',
   `Prototype updated ${BUILD.date}, ${BUILD.time}`);
 document.getElementById('buildbadge').textContent=`BUILD ${BUILD.v} \u00b7 ${BUILD.DATE}`;
@@ -2211,8 +2290,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.closest){const tr=e.target.closest('tr.clickable'); if(tr)openFinding(tr.dataset.id||tr.dataset.open);}});
 
 /* ============ release staging ============ */
-const STAGE_LABEL={mvp:'MVP', p1:'Phase 1', p1a:'Phase 1A', road:'Roadmap'};
-const STAGE_IN={ all:['mvp','p1','p1a','road'], p1:['mvp','p1'], mvp:['mvp'] };
+const STAGE_LABEL={mvp:'MVP', p1:'Phase 1', p1a:'Phase 1A', road:'Roadmap', req:'Requested'};
+/* 'req' is capability CHART asked for on 13 November that has not been classified.
+   It is in no release. It appears only under Full capability, never under Phase 1 or MVP.
+   Section 6.6 of the Proposed Scope; decisions 23 and 24. */
+const STAGE_IN={ all:['mvp','p1','p1a','road','req'], p1:['mvp','p1'], mvp:['mvp'] };
 let STAGE_FILTER='all';
 
 document.querySelectorAll('.card[data-stage]').forEach(c=>{
@@ -2227,7 +2309,7 @@ document.querySelectorAll('.card[data-stage]').forEach(c=>{
 
 function renderStageKey(){
   const el=$('#stgkey'); if(!el) return;
-  el.innerHTML=['mvp','p1','p1a','road']
+  el.innerHTML=['mvp','p1','p1a','road','req']
     .map(s=>`<span class="stg ${s}">${STAGE_LABEL[s]}</span>`).join('');
 }
 renderStageKey();
@@ -3615,9 +3697,423 @@ ROLE_ENVS.committee=['claims'];
 PROV_TEXT.attorney='You are provisioned as outside counsel. Only matters assigned to your firm are reachable, and only in the Claims and Litigation environment. The patient safety phase is locked.';
 PROV_TEXT.committee='You are provisioned to the claims review committee. Only matters on the committee docket are reachable, and only in the Claims and Litigation environment.';
 
+
+/* ============================================================================
+   Build 1.11 - capability CHART asked for at the demonstration of 13 November
+   2026 that has not been classified. Section 6.6 of the Proposed Scope;
+   decisions 23 and 24 there; OQ-23 and OQ-24 of the BRD.
+
+   These four views work so that CHART can judge what it is being asked to
+   place. None of them is in the first release and none of them is scheduled.
+   The three analytical ones carry the parameter P.5 boundary on their face:
+   the platform supports professional judgment and makes no determination.
+   ============================================================================ */
+
+/* ---- the department dimension the platform did not previously carry ------- */
+const DEPARTMENTS=['Emergency department','Obstetrics unit','Inpatient medical and surgical',
+  'Perioperative services','Critical care','Imaging','Ambulatory clinic'];
+const DEPT_PRIMARY={
+  'Emergency medicine':'Emergency department',
+  'Obstetrics and gynecology':'Obstetrics unit',
+  'General surgery':'Perioperative services',
+  'Orthopedics':'Perioperative services',
+  'Radiology':'Imaging',
+  'Cardiology':'Critical care',
+  'Internal / family medicine':'Ambulatory clinic',
+  'Nursing':'Inpatient medical and surgical'};
+/* a responsible service is not a department. Care crosses units, so a minority
+   of matters sit in a department other than the one the service implies. That
+   is the whole reason CHART asked for the dimension. */
+(function(){
+  let s=20261211; const r=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
+  OPEN.forEach(m=>{
+    const primary=DEPT_PRIMARY[m.service]||DEPARTMENTS[2];
+    m.dept = r()<0.72 ? primary : DEPARTMENTS[Math.floor(r()*DEPARTMENTS.length)];
+  });
+})();
+const namedOf=m=>(m.people||[]).find(p=>p.named) || (m.people||[])[0] || null;
+const specOf=m=>{ const p=namedOf(m); return p?p.spec:m.service; };
+const rolesOf=m=>[...new Set((m.people||[]).map(p=>p.role))];
+
+const REQ_GUARD=`<div class="guard"><span class="pin">P.5</span><div>
+  <b>The platform supports professional judgment and makes no determination of its own.</b>
+  What this prompt returns is produced from claim information and documents CHART already holds. It is a
+  reading of the record, not a conclusion about liability, causation, value or any provider. A named reviewer
+  decides what it means. Guardrails for capability of this kind are not settled: that is decision 23.</div></div>`;
+
+function reqFoot(dec){
+  return `<p class="note" style="margin-top:11px">Requested at the demonstration of 13 November 2026 and
+    recorded in section 6.6 of the Proposed Scope. Not in the first release, not scheduled.
+    This is decision ${dec} for CHART.</p>`;
+}
+
+/* ==========================================================================
+   B4 - a clinical category examined by specialty, provider type and
+   department. Raised by John. The platform carries responsible service and
+   contributing factor as separate views and crosses neither with provider
+   type or department. Decision 24.
+   ========================================================================== */
+const XSEL_BY=[['spec','Specialty'],['role','Provider type'],['dept','Department']];
+let XSEL={cat:CATS[0][0], by:'spec'};
+
+function crossKeys(m){
+  if(XSEL.by==='spec') return [specOf(m)];
+  if(XSEL.by==='role') return rolesOf(m);
+  return [m.dept];
+}
+function crossMatch(m,l){
+  if(XSEL.by==='spec') return specOf(m)===l;
+  if(XSEL.by==='role') return rolesOf(m).includes(l);
+  return m.dept===l;
+}
+function renderCross(){
+  const host=$('#c-cross'); if(!host) return;
+  const bar=$('#crossbar');
+  if(bar && !bar.dataset.on){
+    bar.dataset.on='1';
+    bar.innerHTML=`<span class="reqlab">Category</span>
+      <select class="reqsel" id="crosscat" aria-label="Clinical category">${
+        CATS.map(c=>`<option${c[0]===XSEL.cat?' selected':''}>${esc(c[0])}</option>`).join('')}</select>
+      <span class="reqlab">resolved by</span>
+      <select class="reqsel" id="crossby" aria-label="Dimension">${
+        XSEL_BY.map(b=>`<option value="${b[0]}"${b[0]===XSEL.by?' selected':''}>${esc(b[1])}</option>`).join('')}</select>`;
+    $('#crosscat').addEventListener('change',e=>{XSEL.cat=e.target.value; renderCross();});
+    $('#crossby').addEventListener('change',e=>{XSEL.by=e.target.value; renderCross();});
+  }
+  const rows=SO().filter(m=>m.cat===XSEL.cat);
+  const lab=(XSEL_BY.find(b=>b[0]===XSEL.by)||[,''])[1];
+  const tally={};
+  rows.forEach(m=>crossKeys(m).forEach(k=>{ if(k) tally[k]=(tally[k]||0)+1; }));
+  const bars=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+  const note=$('#crossnote');
+  if(!bars.length){
+    host.innerHTML='';
+    if(note) note.innerHTML='<span class="note" style="margin:0">No open matters are coded to this category in the current scope and period.</span>';
+    return;
+  }
+  hbar('#c-cross',bars,{labW:215,aria:XSEL.cat+' by '+lab,
+    onBar:(l,v)=>drillBy(esc(XSEL.cat)+' by '+lab.toLowerCase(),l,v,'open matters',
+      m=>m.cat===XSEL.cat && crossMatch(m,l))});
+  if(note) note.innerHTML=`<b>${rows.length}</b> open matters are coded <b>${esc(XSEL.cat)}</b> in the current
+    scope and period, resolved by ${esc(lab.toLowerCase())}. Select any bar for the matters behind it.
+    ${XSEL.by==='role' ? 'A matter naming more than one provider type appears under each, so these rows total more than the matter count.' :
+      XSEL.by==='dept' ? 'Department is where the care happened, which is not always what the responsible service implies.' :
+      'Specialty is that of the named provider on the matter.'}`;
+}
+
+/* ==========================================================================
+   B8 - prioritisation across the membership. Raised by John: an issue seen
+   once at one member has the potential to occur at others performing the same
+   work, and should surface on that basis rather than only after it has
+   recurred. Broader than the recurring-patterns view. Decision 23.
+   ========================================================================== */
+function sameWorkMembers(service, exclude){
+  return MEM_LETTERS.filter(mem => mem!==exclude &&
+    PEOPLE.some(p=>p.member===mem && p.spec===service));
+}
+function prioRows(){
+  const byKey={};
+  SO().forEach(m=>{ const k=m.cat+'||'+specOf(m); (byKey[k]=byKey[k]||[]).push(m); });
+  const out=[];
+  Object.values(byKey).forEach(ms=>{
+    const members=[...new Set(ms.map(m=>m.member))];
+    if(members.length!==1) return;        /* it has already recurred across members */
+    const at=members[0];
+    const worst=ms.slice().sort((a,b)=>b.sev-a.sev)[0];
+    const spec=specOf(worst);
+    const elsewhere=sameWorkMembers(spec, at);
+    if(!elsewhere.length) return;
+    out.push({cat:worst.cat, service:spec, at, n:ms.length, sev:worst.sev,
+      id:worst.id, elsewhere, score:worst.sev*elsewhere.length});
+  });
+  return out.sort((a,b)=>b.score-a.score || b.sev-a.sev);
+}
+function renderPrio(){
+  const t=$('#t-prio'); if(!t) return;
+  const rows=prioRows();
+  if(!rows.length){
+    t.innerHTML='<tbody><tr><td style="padding:14px;color:var(--muted);font-size:12.5px">'
+      +'Every pattern in the current scope and period already appears at more than one member, so nothing is held back for want of a recurrence.</td></tr></tbody>';
+    const s=$('#prionote'); if(s) s.textContent='';
+    return;
+  }
+  t.innerHTML=`<thead><tr><th>Pattern</th><th>Confined to</th><th>Others doing the same work</th>
+      <th class="r">Matters there</th><th class="r">Severity</th></tr></thead>
+    <tbody>${rows.slice(0,10).map(r=>`<tr class="clickable" data-open="${esc(r.id)}" tabindex="0">
+      <td><button class="rowbtn">${esc(r.cat)}</button><br>
+        <span style="color:var(--muted);font-size:11px">in ${esc(r.service)}</span></td>
+      <td>Member ${esc(r.at)}<br><span class="mono" style="color:var(--muted);font-size:11px">${esc(r.id)}</span></td>
+      <td><span style="font-size:11.5px">${r.elsewhere.map(m=>`<span class="chip" style="margin:0 3px 3px 0">${esc(m)}</span>`).join('')}</span></td>
+      <td class="r num">${r.n}</td>
+      <td class="r"><span class="sev"><span class="sevbar"><i style="width:${r.sev*10}%;background:var(${SEVCOL(r.sev)})"></i></span><span class="num">${r.sev}</span></span></td>
+    </tr>`).join('')}</tbody>`;
+  t.querySelectorAll('tr[data-open]').forEach(tr=>{
+    tr.addEventListener('click',()=>openFinding(tr.dataset.open));
+    tr.addEventListener('keydown',ev=>{ if(ev.key==='Enter') openFinding(tr.dataset.open); });
+  });
+  const s=$('#prionote');
+  if(s) s.innerHTML=`<b>${rows.length}</b> patterns appear at a single member while other members employ
+    providers in that specialty. The ranking is clinical severity multiplied by the number of members
+    doing that work. It is a reading of exposure, not a finding against any member or provider.`;
+}
+
+/* ==========================================================================
+   B7 - a report asked for in plain words, answered from the platform. Raised
+   by Donna. It depends on discipline and specialty being tagged at ingest,
+   with a reconciliation pass where the claims system does not carry them.
+   Decision 23.
+   ========================================================================== */
+const NL_ROLE=[['nurse practitioner','Nurse practitioner'],['nurse practitioners','Nurse practitioner'],
+  ['physician assistant','Physician assistant'],['physician assistants','Physician assistant'],
+  ['nurse midwife','Certified nurse midwife'],['midwife','Certified nurse midwife'],['midwives','Certified nurse midwife'],
+  ['registered nurse','Registered nurse'],['registered nurses','Registered nurse'],
+  ['radiology technologist','Radiology technologist'],['technologist','Radiology technologist'],
+  ['physician','Physician'],['physicians','Physician'],['doctor','Physician'],['doctors','Physician']];
+const NL_SEV=[['death','Death'],['fatal','Death'],['permanent','permanent'],['catastrophic','permanent']];
+
+function nlParse(q){
+  const s=' '+String(q).toLowerCase().replace(/[^a-z0-9/ -]+/g,' ').replace(/\s+/g,' ')+' ';
+  const read=[], ignored=[], matched=[];
+  let role=null, spec=null, cat=null, dept=null, sev=null, member=null, midlevel=false;
+
+  for(const [k,v] of NL_ROLE){ if(s.includes(' '+k+' ')){ role=v; matched.push(k); read.push(['Provider type',v]); break; } }
+  if(!role && (s.includes(' mid-level ')||s.includes(' mid level ')||s.includes(' advanced practice ')||s.includes(' app '))){
+    midlevel=true; read.push(['Provider type','Advanced practice (NP, PA, CNM)']);
+  }
+  for(const sp of SPECIALTIES){
+    const key=sp.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+    if(s.includes(' '+key+' ')){ spec=sp; matched.push(key); read.push(['Specialty',sp]); break; }
+  }
+  if(!spec){
+    const alias=[['emergency','Emergency medicine'],['obstetric','Obstetrics and gynecology'],['ob ','Obstetrics and gynecology'],
+      ['surgery','General surgery'],['surgical','General surgery'],['radiolog','Radiology'],['cardiolog','Cardiology'],
+      ['orthoped','Orthopedics'],['nursing','Nursing']];
+    for(const [k,v] of alias){ if(s.includes(' '+k)){ spec=v; matched.push(k); read.push(['Specialty',v]); break; } }
+  }
+  for(const c of CATS){
+    const key=c[0].toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4)[0];
+    if(key && s.includes(' '+key)){ cat=c[0]; matched.push(key); read.push(['Clinical category',c[0]]); break; }
+  }
+  for(const d of DEPARTMENTS){
+    const key=d.toLowerCase().split(' ')[0];
+    if(key.length>4 && s.includes(' '+key)){ dept=d; matched.push(key); read.push(['Department',d]); break; }
+  }
+  for(const [k,v] of NL_SEV){ if(s.includes(' '+k)){ sev=v; matched.push(k); read.push(['Severity',v==='Death'?'Death':'Permanent injury or worse']); break; } }
+  const mm=s.match(/ member ([a-h]) /);
+  if(mm){ member=mm[1].toUpperCase(); read.push(['Member','Member '+member]); }
+
+  /* words the reader did not use, so CHART can see the boundary of its attention */
+  const stop=new Set(('a all an and any are as at by claims claim show me list of for from give in into matters '
+    +'matter on open our report reports that the their there to what which with me us please across book '
+    +'involving involve involved related relating us all every each last this year years month months').split(' '));
+  const used=new Set((read.map(r=>r[1].toLowerCase()).join(' ')+' '+matched.join(' '))
+    .split(/[^a-z0-9]+/).filter(Boolean));
+  const stem=w=>w.replace(/(ies|es|s)$/,'');
+  const usedStems=new Set([...used].map(stem));
+  s.trim().split(' ').forEach(w=>{
+    if(!w || stop.has(w) || used.has(w) || usedStems.has(stem(w)) || w.length<4) return;
+    if(w==='member'||w==='members'||w==='mid-level') return;
+    if(!ignored.includes(w)) ignored.push(w);
+  });
+  return {role, midlevel, spec, cat, dept, sev, member, read, ignored};
+}
+const MIDLEVEL_ROLES=['Nurse practitioner','Physician assistant','Certified nurse midwife'];
+function nlFilter(p){
+  return SO().filter(m=>{
+    if(p.member && m.member!==p.member) return false;
+    if(p.cat && m.cat!==p.cat) return false;
+    if(p.dept && m.dept!==p.dept) return false;
+    if(p.spec && specOf(m)!==p.spec && m.service!==p.spec) return false;
+    if(p.role && !(m.people||[]).some(x=>x.role===p.role)) return false;
+    if(p.midlevel && !(m.people||[]).some(x=>MIDLEVEL_ROLES.includes(x.role))) return false;
+    if(p.sev==='Death' && sevBandOf(m.sev)!=='Death') return false;
+    if(p.sev==='permanent' && !/^Permanent/.test(sevBandOf(m.sev))) return false;
+    return true;
+  });
+}
+function renderNL(q){
+  const out=$('#nlout'); if(!out) return;
+  if(!q || !String(q).trim()){
+    out.innerHTML='<p class="note" style="margin:0">Ask in plain words, or pick one of the examples above.</p>';
+    return;
+  }
+  const p=nlParse(q);
+  if(!p.read.length){
+    out.innerHTML=`<div class="ans"><b>Nothing in that was recognised.</b>
+      This reader resolves provider type, specialty, clinical category, department, severity and member.
+      It does not interpret anything else, and it does not guess.
+      <span class="read">Read as: nothing. Ignored: the whole request.</span></div>`;
+    return;
+  }
+  const rows=nlFilter(p);
+  const byCat={};
+  rows.forEach(m=>{ byCat[m.cat]=(byCat[m.cat]||0)+1; });
+  const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  out.innerHTML=`<div class="ans">
+    <b>${rows.length}</b> open ${rows.length===1?'matter matches':'matters match'} that request
+    in the current scope and period${SCOPE?' (Member '+esc(SCOPE)+')':''}.
+    ${top.length?`<ul>${top.map(([c,n])=>`<li>${esc(c)} &mdash; <b>${n}</b></li>`).join('')}</ul>`:''}
+    <span class="read">Read as: ${p.read.map(r=>esc(r[0])+' = '+esc(r[1])).join(' &middot; ')}.
+      ${p.ignored.length?'Not used: '+p.ignored.slice(0,8).map(esc).join(', ')+'.':'Every word was used.'}</span>
+    </div>
+    ${rows.length?`<div style="margin-top:11px">${mattersTable(rows.slice(0,12))}</div>
+      ${rows.length>12?`<p class="note">First 12 of ${rows.length}. The full set exports with the report.</p>`:''}`:''}`;
+  out.querySelectorAll('tr[data-open]').forEach(tr=>{
+    tr.addEventListener('click',()=>openFinding(tr.dataset.open));
+    tr.addEventListener('keydown',ev=>{ if(ev.key==='Enter') openFinding(tr.dataset.open); });
+  });
+}
+
+/* ==========================================================================
+   B6 - a prompt inside a matter, to run an analysis, summarise it, or compare
+   it against another matter. Proposed by MAPS in the session and endorsed by
+   Donna. Decision 23.
+
+   The prompt obeys the environment it is opened in. In Claims and Litigation
+   it answers from claim information only; the clinical finding is not in that
+   store and the prompt cannot reach it.
+   ========================================================================== */
+function matterOf(id){
+  let m=OPEN.find(x=>x.id===id);
+  if(m) return m;
+  const f=FINDINGS.find(x=>x.id===id);
+  return f ? {...f, ageM:parseInt(f.age)||1, people:f.people||[], dept:f.dept||DEPT_PRIMARY[f.service],
+              factors:f.factors||[], liab:f.liab||[], member:f.member} : null;
+}
+function comparableTo(m){
+  const pool=OPEN.filter(o=>o.id!==m.id && o.cat===m.cat)
+    .map(o=>({o, d:Math.abs(o.sev-m.sev) + (o.service===m.service?0:2) + (o.member===m.member?1:0)}))
+    .sort((a,b)=>a.d-b.d);
+  return pool.length?pool[0].o:null;
+}
+function answerMatter(m,q){
+  const s=String(q||'').toLowerCase();
+  const risk = (ENV==='risk');
+  const who=(m.people||[]).map(p=>`${esc(p.name)} (${esc(p.cred)}, ${esc(p.role)})`).join(', ')||'not recorded';
+  const hit=(...k)=>k.some(w=>s.includes(w));
+
+  if(hit('compare','comparable','similar','like this','against')){
+    const c=comparableTo(m);
+    if(!c) return `<div class="ans">No other open matter carries the same clinical category, so there is nothing to compare this one against inside the book.</div>`;
+    return `<div class="ans"><b>Nearest comparable open matter: ${esc(c.id)}.</b>
+      <ul>
+        <li>Same clinical category &mdash; ${esc(m.cat)}.</li>
+        <li>Responsible service: ${esc(m.service)} here, ${esc(c.service)} there.</li>
+        <li>Clinical severity ${m.sev} of 9 here, ${c.sev} of 9 there.</li>
+        <li>Member ${esc(m.member)} here, Member ${esc(c.member)} there. Reported ${esc(m.age)} ago and ${esc(c.age)} ago.</li>
+        ${risk?`<li>Contributing factors here: ${(m.factors||[]).map(esc).join(', ')||'none coded'}.</li>`:
+               `<li>Liability factors here: ${(m.liab&&m.liab.length?m.liab:['none coded']).map(esc).join(', ')}.</li>`}
+      </ul>
+      <span class="read">Comparison is on coded attributes in CHART's own record. It carries no view on value,
+      posture or outcome in either matter.</span></div>`;
+  }
+  if(hit('gap','missing','what do we not','incomplete','outstanding')){
+    return `<div class="ans"><b>${m.gaps?m.gaps+' information gap'+(m.gaps===1?'':'s')+' recorded on this matter.':'No information gaps are recorded on this matter.'}</b>
+      ${(m.gapTypes&&m.gapTypes.length)?`<ul>${m.gapTypes.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+      <span class="read">A gap is a document or entry the record does not contain. It is not an opinion on
+      whether the record is adequate.</span></div>`;
+  }
+  if(hit('analys','why','driver','drives','factor','cause','contribut')){
+    if(!risk) return `<div class="ans"><b>Contributing-factor analysis is patient safety work.</b>
+      It is held in the Risk Management and Patient Safety environment and no copy exists here.
+      From the claim itself: allegation ${esc(m.cat)}, responsible service ${esc(m.service)},
+      severity ${m.sev} of 9, liability factors ${(m.liab&&m.liab.length?m.liab:['none coded']).map(esc).join(', ')}.
+      <span class="read">Parameter P.4. If you also hold the risk management role, opening the finding there is recorded.</span></div>`;
+    return `<div class="ans"><b>What the record associates with this matter.</b>
+      <ul>
+        <li>Clinical category: ${esc(m.cat)}, responsible service ${esc(m.service)}, ${esc(m.dept||'department not coded')}.</li>
+        <li>Contributing factors coded: ${(m.factors||[]).map(esc).join(', ')||'none'}.</li>
+        <li>Clinical severity ${m.sev} of 9. ${m.sig?'An escalation signal is present.':'No escalation signal.'}</li>
+        <li>Providers named or involved: ${who}.</li>
+      </ul>
+      <span class="read">These are associations in the coded record, not causes. Whether any of them bears on
+      this matter is a reviewer's judgment.</span></div>`;
+  }
+  if(hit('summar','overview','brief','tell me about','what is this')){
+    return `<div class="ans"><b>Matter ${esc(m.id)}, Member ${esc(m.member)}, reported ${esc(m.age)} ago.</b>
+      <ul>
+        <li>Allegation ${esc(m.cat)}; responsible service ${esc(m.service)}; ${esc(m.dept||'department not coded')}.</li>
+        <li>Clinical severity ${m.sev} of 9 &mdash; ${esc(sevBandOf(m.sev))}.</li>
+        <li>Providers in the record: ${who}.</li>
+        <li>${m.gaps?m.gaps+' information gap'+(m.gaps===1?'':'s')+' outstanding.':'No information gaps outstanding.'}</li>
+        ${risk?`<li>Finding grade: ${esc(m.grade||'not graded')}.</li>`:
+               `<li>Liability factors: ${(m.liab&&m.liab.length?m.liab:['none coded']).map(esc).join(', ')}.</li>`}
+      </ul>
+      <span class="read">Every line is taken from CHART's own record. Nothing is inferred and no value,
+      reserve or outcome is implied.</span></div>`;
+  }
+  return `<div class="ans"><b>That was not recognised.</b>
+    Inside a matter this prompt will summarise it, set out what the record associates with it, list its
+    information gaps, or compare it against the nearest comparable matter. It does not answer anything else,
+    and it does not guess.
+    <span class="read">What a prompt of this kind should and should not be allowed to answer is itself
+    unsettled. That is decision 23.</span></div>`;
+}
+function injectMatterPrompt(id){
+  const d=$('#drawer');
+  if(!d || d.hidden || d.querySelector('#mqin')) return;
+  const m=matterOf(id); if(!m) return;
+  const anchor=d.querySelector('.acts') || d.querySelector('.dnote');
+  if(!anchor) return;
+  const sec=document.createElement('div');
+  sec.className='dsec';
+  sec.innerHTML=`<h4>Ask about this matter
+      <span style="text-transform:none;letter-spacing:0;font-weight:400;margin-left:6px"><span class="stg req">Requested</span></span></h4>
+    <div class="sugg" id="mqs">
+      <button type="button" data-q="Summarise this matter">Summarise this matter</button>
+      <button type="button" data-q="What does the record associate with it">What the record associates</button>
+      <button type="button" data-q="What information gaps are outstanding">Information gaps</button>
+      <button type="button" data-q="Compare it against a similar matter">Compare with a similar matter</button>
+    </div>
+    <div class="reqbar" style="margin-bottom:9px">
+      <input class="reqin" id="mqin" type="text" placeholder="Ask about this matter in plain words..." aria-label="Ask about this matter">
+      <button class="act" id="mqgo" style="flex:0 0 auto;min-width:0;padding:7px 15px">Ask</button>
+    </div>
+    <div id="mqout"><p class="note" style="margin:0">Answers are built from this matter's own record. ${
+      ENV==='claims' ? 'In this environment that is claim information only; the clinical finding is not held here.'
+                     : 'Nothing leaves the Risk Management and Patient Safety environment.'}</p></div>
+    ${REQ_GUARD}
+    ${reqFoot(23)}`;
+  anchor.parentNode.insertBefore(sec, anchor);
+  const run=q=>{ const o=d.querySelector('#mqout'); if(o) o.innerHTML=answerMatter(m,q); };
+  d.querySelectorAll('#mqs button').forEach(b=>b.addEventListener('click',()=>{
+    const i=d.querySelector('#mqin'); if(i) i.value=b.dataset.q; run(b.dataset.q);
+  }));
+  const go=d.querySelector('#mqgo'), inp=d.querySelector('#mqin');
+  if(go&&inp){
+    go.addEventListener('click',()=>run(inp.value));
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); run(inp.value); } });
+  }
+}
+
+/* ---- wiring --------------------------------------------------------------- */
+function renderRequested(){
+  try{ renderCross(); }catch(e){ console.error('cross',e); }
+  try{ renderPrio(); }catch(e){ console.error('prio',e); }
+}
+const _openFinding_110=openFinding;
+openFinding=function(id){ _openFinding_110(id); try{ injectMatterPrompt(id); }catch(e){ console.error('mq',e); } };
+const _refresh_110=refresh;
+refresh=function(){ _refresh_110(); renderRequested(); };
+
+(function(){
+  const go=()=>{ const i=$('#nlin'); renderNL(i?i.value:''); };
+  const b=$('#nlgo'), i=$('#nlin');
+  if(b) b.addEventListener('click',go);
+  if(i) i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+  document.querySelectorAll('#nlsugg button').forEach(x=>x.addEventListener('click',()=>{
+    const inp=$('#nlin'); if(inp) inp.value=x.dataset.q; renderNL(x.dataset.q);
+  }));
+  const open=$('#b6open');
+  if(open) open.addEventListener('click',()=>{
+    const m=SO()[0]||OPEN[0]; if(m) openFinding(m.id);
+  });
+})();
+
 renderAll();
 applyEnv();
 applyRole();
+renderRequested();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',renderAll);
 const h=(location.hash||'').replace('#','');
 if(PANELS.includes(h) && ENVS[ENV].tabs.includes(h))document.querySelector(`nav.tabs button[data-tab="${h}"]`).click();

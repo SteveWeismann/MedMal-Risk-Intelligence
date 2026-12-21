@@ -101,7 +101,39 @@ review committee. Each shows a different book.
 **Customize this page**, which reorders or hides cards per user and per role.
 
 **The Show control**, which switches between full capability, Phase 1 and MVP:
-47 panels down to 20. Sequencing is visible rather than asserted.
+51 panels down to 20. Sequencing is visible rather than asserted.
+
+**The four Requested views**, which are the subject of the next section. They appear
+only under full capability. Phase 1 and MVP never show them, because they are in
+neither.
+
+## Capability CHART asked for that is not classified
+
+Four capabilities were requested at the demonstration of 13 November 2026 and belong
+in no release. They are not in the first release, they are not scheduled, and MAPS is
+not proposing where they sit. They are built here so that CHART can judge what it is
+being asked to place, and they carry a fifth stage chip, **Requested**, in a muted
+grey that does not resemble the four scheduled bands.
+
+| View | Where | Raised by | Decision |
+|---|---|---|---|
+| A category resolved by specialty, provider type and department | Clinical risk | John | 24 |
+| A prompt inside a matter | Claims support | MAPS, endorsed by Donna | 23 |
+| A report asked for in plain words | Reports | Donna | 23 |
+| Seen at one member, and the members doing the same work | Members | John | 23 |
+
+The last three are analytical capability rather than views, and each carries the
+parameter P.5 boundary on its face: the platform supports professional judgment and
+makes no determination of its own. They are a single decision for that reason.
+
+Two points worth testing. The in-matter prompt obeys the environment it is opened
+in: ask it what drives a matter in Claims & Litigation and it will tell you that
+contributing-factor analysis is patient safety work held elsewhere, rather than
+answering. And the plain-words reader reports what it did not use, so the boundary
+of its attention is visible in every answer rather than inferred from a wrong one.
+
+These correspond to section 6.6 of *MVP – Proposed Scope*, decisions 23 and 24 there,
+and OQ-23 and OQ-24 of the BRD.
 
 ## Design decisions carried from the scope work
 
@@ -156,11 +188,19 @@ at the top of the page still shows the previous version, hard-refresh
 
 ## Status
 
-Prototype build 1.8, 10 December 2026. For discussion, not a commitment to scope,
+Prototype build 1.11, 20 December 2026. For discussion, not a commitment to scope,
 schedule or cost. The build and date shown in the page header are the version of
 record.
 
-Build 1.8 closed a defect in which clinical analysis of open matters could reach the
-Claims & Litigation environment on some matters, through the matter view and through
-the search result headline. Both routes are closed and the separation is verified
-across every matter in the prototype, in both search modes.
+| Build | What changed |
+|---|---|
+| 1.11 | The four requested capabilities above, as working views under a new Requested stage. |
+| 1.10 | Objective references added to the committee cards. |
+| 1.9 | Four cards had been sitting outside their sections, so the release filter did not reach them and Phase 1 capability showed on an MVP page. All four are now inside the section they belong to. |
+| 1.8 | Closed a defect in which clinical analysis of open matters could reach the Claims & Litigation environment on some matters, through the matter view and through the search result headline. |
+
+The separation between the two environments is verified on every build across all 47
+matters, in both search modes and in both environments: clinical analysis of an open
+matter reaches the claims environment on none of them, and every finding remains
+reachable in risk management. That check is the one worth re-running against any
+change to this page.

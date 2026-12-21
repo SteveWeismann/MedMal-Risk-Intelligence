@@ -662,7 +662,7 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       </div>
     </div>
     <div class="card" data-stage="mvp" style="margin-top:14px">
-      <header><h2>Claims committee memoranda</h2><span class="hint">CHART Claim Memorandum · approved 2 Sep 2026</span></header>
+      <header><h2>Claims committee memoranda</h2><span class="hint">Objectives 1.3 &amp; 1.9 · CHART Claim Memorandum, approved 2 Sep 2026</span></header>
       <p class="lead">The committee memorandum for each matter, populated from the claim record. Status is the matter's place in the committee cycle; every memorandum still carries outstanding judgment fields. Select a row to open it.</p>
       <div class="body tscroll"><table id="t-memo"></table></div>
     </div>
@@ -748,18 +748,18 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
       <div class="body"><div class="cmtstrip" id="cmtstrip"></div></div>
     </div>
     <div class="card" data-stage="mvp" style="margin-top:14px">
-      <header><h2>Committee docket</h2><span class="hint">Matters scheduled for the next meeting</span></header>
+      <header><h2>Committee docket</h2><span class="hint">Objectives 1.3 &amp; 1.9 · matters scheduled for the next meeting</span></header>
       <p class="lead">Select a matter to open its memorandum. The committee pack opens from inside it.</p>
       <div class="body tscroll"><table id="t-docket"></table></div>
     </div>
     <div class="grid g-2" style="margin-top:14px">
       <div class="card" data-stage="mvp">
-        <header><h2>Pack completeness by document</h2><span class="hint">Across the docket</span></header>
+        <header><h2>Pack completeness by document</h2><span class="hint">Objective 1.3 · across the docket</span></header>
         <p class="lead">What is outstanding before the meeting, by document type.</p>
         <div class="body chart" id="c-pack"></div>
       </div>
       <div class="card" data-stage="mvp">
-        <header><h2>Awaiting a committee date</h2><span class="hint">Review due, not yet scheduled</span></header>
+        <header><h2>Awaiting a committee date</h2><span class="hint">Objective 1.3 · review due, not yet scheduled</span></header>
         <p class="lead">Matters whose memorandum is populated and which have not been given a date.</p>
         <div class="body tscroll"><table id="t-unsched"></table></div>
       </div>
@@ -908,7 +908,7 @@ footer.pg{padding:20px 0 10px; font-size:11.5px; color:var(--muted); border-top:
 
 <script>
 /* ============ build stamp — single source of truth (set by stamp.py) ============ */
-const BUILD={v:"1.9", date:"18 Dec 2026", time:"09:40", DATE:"18 DEC 2026"};
+const BUILD={v:"1.10", date:"20 Dec 2026", time:"10:15", DATE:"20 DEC 2026"};
 document.getElementById('asof').insertAdjacentHTML('beforeend',
   `Prototype updated ${BUILD.date}, ${BUILD.time}`);
 document.getElementById('buildbadge').textContent=`BUILD ${BUILD.v} \u00b7 ${BUILD.DATE}`;
